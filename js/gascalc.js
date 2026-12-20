@@ -97,7 +97,7 @@
         const usado = fijo(t) || sugerido;
         const dp = dpPole(Le, Pm, usado, gas.polC);
         const dp66 = dpDS66(Le, kW, usado, gas);
-        const dph = t.altura_m ? 12 * (1 - gas.d) * (+t.altura_m) : 0; // D.S. 66 e.2 (Pa)
+        const dph = t.altura_m ? 12 * (gas.d - 1) * (+t.altura_m) : 0; // D.S. 66 e.2: variación 12·(1−d)·h; como pérdida al subir = 12·(d−1)·h (GLP pierde, GN gana)
         const ac = acum + dp + dph;
         const r = {
           id: t.id, desde: t.desde, hasta: t.hasta, L: t.L, Lacc: t._Lacc, Le, kW, Pm,

@@ -1,0 +1,40 @@
+{
+ "glosario":[
+  ["Artefacto tipo A","Toma el aire y descarga los productos de la combustión en el mismo recinto (cocina, estufa)."],
+  ["Artefacto tipo B","Toma el aire del recinto y evacúa por conducto al exterior (calefón de tiro natural)."],
+  ["Artefacto tipo C","De circuito estanco: toma el aire y evacúa al exterior por conducto concéntrico (cámara estanca)."],
+  ["Cortatiro","Dispositivo del calefón de tiro natural que estabiliza el tiraje y evita que el viento apague la llama."],
+  ["Densidad relativa (d)","Relación entre la densidad del gas y la del aire. El GLP (≈ 1,5) es más pesado; el GN (≈ 0,6), más liviano."],
+  ["Factor de simultaneidad","Fracción de la potencia total que se usa al mismo tiempo. Vivienda = 1,0; matrices con Tabla VII."],
+  ["Factor K","Factor de fricción de la fórmula de Pole según el diámetro (D.S. 66 Tabla IX)."],
+  ["Hermeticidad","Condición de una red sin fugas. Se verifica con una prueba de presión."],
+  ["Longitud equivalente","Largo de cañería recta que produce la misma pérdida que un accesorio (codo, tee, llave)."],
+  ["PCS","Poder calorífico superior: calor que entrega 1 m³ de gas al quemarse, con el agua condensada."],
+  ["Pérdida de carga (Δp)","Disminución de la presión del gas al circular por cañerías y accesorios, en Pa."],
+  ["PIT","Potencia instalada total: suma de las potencias nominales de los artefactos."],
+  ["Razón de vaporización (Rv)","Potencia que un cilindro puede entregar en fase gaseosa según la temperatura (Tabla XVIII)."],
+  ["Regulador","Dispositivo que reduce y mantiene la presión de salida en el valor nominal de baja presión."],
+  ["Revoco","Retorno de los gases quemados al recinto por falta de tiraje en el conducto."],
+  ["Sello verde, amarillo y rojo","Calificación de la entidad certificadora: sin defectos; defectos mayores o menores; defecto crítico."],
+  ["Soldadura fuerte","Unión de cobre con aporte de aleación de plata que fluye por capilaridad."],
+  ["TC6","Trámite SEC de declaración de instalaciones interiores de gas."],
+  ["Temperatura de cálculo","Mínima del mes más frío de la comuna más 5 °C (NCh1079)."],
+  ["Termocupla","Dispositivo de seguridad que corta el gas si se apaga la llama del quemador."],
+  ["Tipo 3 / Clase 3","Instalación de baja presión hasta 60 kW y licencia de instalador habilitada para ella (D.S. 191)."],
+  ["Ventilación directa / indirecta","Abertura al exterior o a un patio de ventilación / a través de un recinto contiguo ventilado."]
+ ],
+ "quiz":[
+  ["¿Cuál es la pérdida de presión máxima en baja presión para GLP?",["120 Pa","150 Pa","200 Pa","500 Pa"],1,"D.S. 66 Tabla VIII: 150 Pa para GLP y 120 Pa para GN y gas de ciudad."],
+  ["Una instalación Tipo 3 tiene una potencia total instalada de:",["hasta 25 kW","hasta 60 kW","más de 60 kW","hasta 70 kW"],1,"D.S. 191: baja presión con potencia ≤ 60 kW."],
+  ["1 kW equivale aproximadamente a:",["0,86 Mcal/h","1,16 Mcal/h","3,6 Mcal/h","860 Mcal/h"],0,"1 kW = 860 kcal/h = 0,86 Mcal/h."],
+  ["Después de elegir el mayor N entre vaporización y consumo, el D.S. 66 indica:",["sumar 1 cilindro","multiplicar por 2","multiplicar por 1,5","no hacer nada"],1,"Art. 63.3.5: se duplica para contar con cilindros de reposición."],
+  ["El volumen mínimo de un recinto con una estufa tipo A de 1 kW es:",["8 m³","10,8 m³","15 m³","24 m³"],2,"f.8: V = Pt/0,093 = 10,8 m³, pero con un mínimo de 15 m³."],
+  ["Ventilación directa requerida para 32 kW de artefactos A y B:",["100 cm²","125 cm²","128 cm²","160 cm²"],2,"Tabla XXI: sobre 25 kW, S = 4 · Pt = 128 cm²."],
+  ["Presión mínima de prueba de hermeticidad para una red nueva de GLP de 2,75 kPa:",["2,75 kPa","4,13 kPa","5,50 kPa","8,25 kPa"],1,"Art. 78.3.5: 1,5 veces la presión de servicio."],
+  ["Un calefón con 26 kW útiles, ¿puede descargar directo a fachada?",["Sí, con Ø 125 mm","Sí, con Ø 139 mm","No, supera 24,4 kW","Sí, si es tipo C"],2,"Art. 81.4.1: la descarga directa a fachada se permite solo hasta 24,4 kW útiles."],
+  ["Para calcular el volumen de un recinto, la altura máxima considerada es:",["2,2 m","2,4 m","2,6 m","la altura real"],1,"Art. 70.2.1: si la altura es mayor que 2,4 m se usa 2,4 m."],
+  ["Un sello rojo indica:",["instalación sin defectos","defectos menores","uno o más defectos críticos","instalación nueva"],2,"Res. Ex. 1250: sello rojo = defectos críticos."],
+  ["Con GLP (d = 1,5), al subir 12 m la presión:",["gana 72 Pa","pierde 72 Pa","no cambia","gana 59 Pa"],1,"Δpₕ = 12 · (1 − 1,5) · 12 = −72 Pa: el gas más pesado que el aire pierde presión al subir."],
+  ["La longitud equivalente de un codo de 90° es de aproximadamente:",["10 diámetros","30 diámetros","60 diámetros","100 diámetros"],1,"Codo 90° = 30 D; tee a 90° = 60 D; llave = 100 D."]
+ ]
+}

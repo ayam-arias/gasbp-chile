@@ -100,6 +100,7 @@ svg text{font-family:Arial;font-size:12px}
 </section>
 
 <section class="tab" id="tab-red">
+  <div class="card noprint" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><div style="min-width:320px;flex:1"><label>Cargar un ejercicio resuelto (sección Aprende)</label><select id="selEj"><option value="">— Ejemplo de la memoria original —</option></select></div><button class="btn sec" onclick="cargarEj()">Cargar</button></div>
   <div class="card"><h2><span class="n">4</span>Artefactos (potencia nominal de placa)</h2>
     <div class="scroll"><table class="t" id="tArt"><thead><tr><th>ID</th><th>Artefacto</th><th>kW</th><th>Nodo</th><th>Tipo</th><th>Evacuación</th><th>Recinto</th><th>kW útil</th><th>Marca</th><th>Modelo</th><th>Serie</th><th>Cert. aprobación</th><th></th></tr></thead><tbody></tbody></table></div>
     <button class="btn sec" onclick="addArt()">+ Artefacto</button>
@@ -107,7 +108,7 @@ svg text{font-family:Arial;font-size:12px}
   </div>
   <div class="card"><h2><span class="n">5</span>Tramos de cañería (cobre tipo L)</h2>
     <p class="note">La red se describe por nodos: <b>desde → hasta</b>. El abastecimiento (medidor o regulador) es el único nodo que no aparece como "hasta". Los accesorios se convierten en longitud equivalente (codo 90° = 30 D, codo 45° = 14 D, tee paso directo = 20 D, tee a 90° = 60 D, llave = 100 D).</p>
-    <div class="scroll"><table class="t" id="tTr"><thead><tr><th>Tramo</th><th>Desde</th><th>Hasta</th><th>Largo (m)</th><th>Diámetro</th><th>Desnivel (m)</th><th>Codos 90°</th><th>Codos 45°</th><th>Tee directa</th><th>Tee 90°</th><th>Llaves</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="t" id="tTr"><thead><tr><th>Tramo</th><th>Desde</th><th>Hasta</th><th>Largo (m)</th><th>Diámetro</th><th>Dirección (isométrico)</th><th>Desnivel (m, + sube)</th><th>Codos 90°</th><th>Codos 45°</th><th>Tee directa</th><th>Tee 90°</th><th>Llaves</th><th></th></tr></thead><tbody></tbody></table></div>
     <button class="btn sec" onclick="addTr()">+ Tramo</button>
   </div>
   <div class="noprint">
@@ -161,9 +162,12 @@ svg text{font-family:Arial;font-size:12px}
 </section>
 
 <section class="tab" id="tab-aprende">
+  <div class="card"><h2>Ejercicios resueltos</h2><div id="ejercicios" class="learn"></div></div>
+  <div class="card"><h2>Autoevaluación</h2><div id="quiz"></div><button class="btn nar" onclick="corregirQuiz()">Corregir</button> <span id="quizRes" class="note"></span></div>
+  <div class="card"><h2>Glosario</h2><div id="glosario" class="scroll"></div></div>
   <div class="learn">
     <div class="card"><h2>¿Por qué se pierde presión?</h2><p>El gas circula por diferencia de presión. En cada metro de cañería, en cada codo y en cada llave se gasta un poco de esa presión por roce. Si llega muy poca presión al artefacto, la llama se vuelve inestable.</p><div class="tip">Regla: la suma de pérdidas desde el medidor hasta <b>cada</b> artefacto ≤ 150 Pa (GLP) o 120 Pa (GN). D.S. 66 Tabla VIII.</div></div>
-    <div class="card"><h2>Fórmula de Pole modificada</h2><span class="formula">Δp = L · [P / (C·K·D^2,5)]²</span><ul><li>P en Mcal/h = kW × 0,86</li><li>D = diámetro interior en cm (cobre tipo L)</li><li>C = 0,0017621 GLP · 0,0011916 GN</li><li>K = 1.800 (3/8" a 1") … 2.420 (4")</li></ul><div class="tip">El D.S. 66 da la fórmula f.2 en kW. Ambas coinciden dentro de 0,3 %.</div></div>
+    <div class="card"><h2>Fórmula de Pole modificada</h2><span class="formula">Δp = L · [P / (C·K·D^2,5)]²</span><ul><li>P en Mcal/h = kW × 0,86</li><li>D = diámetro interior en cm (cobre tipo L)</li><li>C = 0,0017621 GLP · 0,0011916 GN</li><li>K = 1.800 (3/8" a 1") … 2.420 (4")</li><li><b>Altura</b> (e.2): Δpₕ = 12·(1 − d)·h. El GLP pierde presión al subir (72 Pa en 12 m) y el GN la gana.</li></ul><div class="tip">El D.S. 66 da la fórmula f.2 en kW. Ambas coinciden dentro de 0,3 %.</div></div>
     <div class="card"><h2>Paso a paso de la red</h2><ul><li>1. Dibuje la red con nodos: el medidor es el nodo 1.</li><li>2. Sume la potencia aguas abajo de cada tramo.</li><li>3. Busque la ruta más larga: J = Δp admisible / L.</li><li>4. Elija el diámetro provisorio y sume los accesorios.</li><li>5. Recalcule J y elija el diámetro definitivo.</li><li>6. Verifique la Δp acumulada hasta cada artefacto.</li></ul></div>
     <div class="card o"><h2>Cilindros de GLP</h2><span class="formula">N₁ = PIT / Rv</span> <span class="formula">N₂ = Cd·20 / (13,96·P)</span><p>Se toma el mayor, se redondea hacia arriba y <b>se multiplica por dos</b> (en uso + reposición, art. 63.3.5).</p><div class="tip">El frío reduce la vaporización: a −20 °C un cilindro de 45 kg entrega 17 kW (intermitente), frente a 44 kW a 15 °C.</div></div>
     <div class="card o"><h2>Recintos y ventilación</h2><ul><li>Volumen con altura máxima de 2,4 m.</li><li>Tipo A (sin estufas): 8 m³ hasta 16 kW; sobre 16 kW, Pt − 8 (Tabla XX).</li><li>Estufas: V = Pt/0,093, mínimo 15 m³ (f.8).</li><li>Ventilación directa: 100 cm² hasta 25 kW; sobre 25 kW, 4·Pt (indirecta: 125 cm² o 5·Pt). Conducto de más de 3 m: +50 %.</li><li>GLP: abertura inferior a ≤ 15 cm del piso; superior a ≥ 1,80 m (Tabla XXII).</li></ul></div>
@@ -208,7 +212,8 @@ function filaArt(a = {}) {
 function filaTr(t = {}) {
   const tr = document.createElement('tr');
   const opts = DIAMS.map(d => `<option value="${d}" ${String(t.diam || 'auto') === d ? 'selected' : ''}>${d === 'auto' ? 'AUTO' : d + '"'}</option>`).join('');
-  tr.innerHTML = `<td>${inp(t.id, 'xs')}</td><td>${inp(t.desde, 'xs')}</td><td>${inp(t.hasta, 'xs')}</td><td>${inp(t.L, 's', 'number')}</td><td><select>${opts}</select></td><td>${inp(t.altura_m, 'xs', 'number')}</td>` +
+  const dirs = ['(auto)', 'E', 'N', 'O', 'S', 'Arriba', 'Abajo'].map(d => `<option ${String(t.dir || '(auto)') === d ? 'selected' : ''}>${d}</option>`).join('');
+  tr.innerHTML = `<td>${inp(t.id, 'xs')}</td><td>${inp(t.desde, 'xs')}</td><td>${inp(t.hasta, 'xs')}</td><td>${inp(t.L, 's', 'number')}</td><td><select>${opts}</select></td><td><select>${dirs}</select></td><td>${inp(t.altura_m, 'xs', 'number')}</td>` +
     ['codo90', 'codo45', 'teeDirecta', 'tee90', 'llave'].map(k => `<td>${inp(t[k], 'xs', 'number')}</td>`).join('') + `<td><button class="btn x" title="Eliminar">✕</button></td>`;
   del(tr); $('tTr').tBodies[0].appendChild(tr);
 }
@@ -225,7 +230,7 @@ function leer() {
   const v = id => $(id).value;
   const vals = r => [...r.querySelectorAll('input,select')].map(e => e.type === 'checkbox' ? e.checked : e.value);
   const arts = [...$('tArt').tBodies[0].rows].map(r => { const x = vals(r); return { id: x[0], nombre: x[1], kW: +x[2], nodo: x[3].trim(), tipoArt: x[4], evacuacion: x[5], recinto: x[6].trim(), kWutil: x[7], marca: x[8], modelo: x[9], serie: x[10], cert: x[11] }; }).filter(a => a.kW > 0);
-  const trs = [...$('tTr').tBodies[0].rows].map(r => { const x = vals(r); return { id: x[0], desde: x[1].trim(), hasta: x[2].trim(), L: +x[3], diam: x[4], altura_m: x[5] === '' ? 0 : +x[5], codo90: +x[6] || 0, codo45: +x[7] || 0, teeDirecta: +x[8] || 0, tee90: +x[9] || 0, llave: +x[10] || 0 }; }).filter(t => t.desde && t.hasta && t.L > 0);
+  const trs = [...$('tTr').tBodies[0].rows].map(r => { const x = vals(r); return { id: x[0], desde: x[1].trim(), hasta: x[2].trim(), L: +x[3], diam: x[4], dir: x[5] === '(auto)' ? '' : x[5], altura_m: x[6] === '' ? 0 : +x[6], codo90: +x[7] || 0, codo45: +x[8] || 0, teeDirecta: +x[9] || 0, tee90: +x[10] || 0, llave: +x[11] || 0 }; }).filter(t => t.desde && t.hasta && t.L > 0);
   const recs = [...$('tRec').tBodies[0].rows].map(r => { const x = vals(r); return { id: x[0].trim(), nombre: x[1], largo: +x[2], ancho: +x[3], alto: +x[4], ventilacion: x[5], sup_cm2: +x[6], inf_cm2: +x[7], conductoLargo: x[8] }; }).filter(r => r.id);
   const evacuacion = {}; EVK.forEach(k => evacuacion[k] = $('ev_' + k).value);
   return { proyecto: v('proyecto'), propietario: v('propietario'), direccion: v('direccion'), comuna: v('comuna'), telefono: v('telefono'), email: v('email'),
@@ -297,6 +302,7 @@ function pintar() {
     <p class="note">${red.tipoInstalacion}. Gas: ${g.nombre} · ${g.presion_kPa} kPa · PCS ${g.pcs_Mcal} Mcal/m³ · d ${g.d}.</p>
   </div>
   <div class="card"><h2>Esquema de la red</h2>${diagrama(red)}<p class="note">Nodo naranjo = abastecimiento. El grosor de la línea es proporcional al diámetro y el rojo indica un tramo que no cumple.</p></div>
+  <div class="card"><h2>Esquema isométrico</h2>${INFORME.isoSVG(red, ultimo.p)}<p class="note">Referencial y sin escala. Defina la dirección de cada tramo en la tabla de tramos (E, N, O, S, Arriba, Abajo).</p></div>
   <div class="card"><h2>Cálculo por tramo</h2><div class="scroll"><table class="t"><thead><tr><th>Tramo</th><th>Nodos</th><th>L real</th><th>L acces.</th><th>L cálc.</th><th>P (Mcal/h)</th><th>Ø sug.</th><th>Ø usado</th><th>Δp Pole</th><th>Δp f.2</th><th>Δp altura</th><th>Δp acum.</th><th>Q (m³/h)</th><th>v (m/s)</th><th>P final (Pa)</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div></div>
   <div class="card"><h2>Recintos, volumen y ventilación (Tablas XX, XXI y XXII)</h2><div class="scroll"><table class="t"><thead><tr><th>Recinto</th><th>Artefactos</th><th>V real (m³)</th><th>V mín (m³)</th><th>Volumen</th><th>Pt A+B (kW)</th><th>S req. (cm²)</th><th>S disp. (cm²)</th><th>Ventilación</th></tr></thead><tbody>${recRows || '<tr><td colspan=9>Sin recintos declarados</td></tr>'}</tbody></table></div>
   <p class="note">${ultimo.p.gas === 'LICUADO' ? N.TABLA_XXII.masDenso : N.TABLA_XXII.menosDenso}</p>${cond ? `<p><b>Conductos de evacuación (Tabla XXXIII, art. 81.4.1)</b></p><ul>${cond}</ul>` : ''}</div>
@@ -325,6 +331,14 @@ async function descargarXLSX() {
   if (!ultimo) { calcular(); if (!ultimo) return; }
   await cargarExcelJS();
   const wb = INFORME.aXLSX(ultimo.hojas, window.ExcelJS);
+  try {
+    const svg = INFORME.isoSVG(ultimo.red, ultimo.p, { w: 1200, h: 700 });
+    const png = await new Promise((ok, ko) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 1200; c.height = 700; c.getContext('2d').drawImage(im, 0, 0); ok(c.toDataURL('image/png')); }; im.onerror = ko; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    const ws = wb.addWorksheet('ESQUEMA ISOMÉTRICO', { views: [{ showGridLines: false }], pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } });
+    ws.mergeCells('A1:L1'); const t = ws.getCell('A1'); t.value = 'ESQUEMA ISOMÉTRICO DE LA RED'; t.font = { name: 'Arial', size: 13, bold: true, color: { argb: 'FFFFFFFF' } }; t.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0A2E3D' } }; t.alignment = { horizontal: 'center' };
+    ws.getCell('A2').value = 'Proyecto: ' + (ultimo.p.proyecto || '');
+    ws.addImage(wb.addImage({ base64: png, extension: 'png' }), { tl: { col: 0, row: 3 }, ext: { width: 960, height: 560 } });
+  } catch (e) { console.warn('Sin esquema isométrico en el Excel', e); }
   const buf = await wb.xlsx.writeBuffer();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
   a.download = 'Memoria_Calculo_' + (ultimo.p.proyecto || 'proyecto').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_').slice(0, 40) + '.xlsx'; a.click();
@@ -355,6 +369,17 @@ function importar(inp) { const r = new FileReader(); r.onload = () => poner(JSON
   $('tVer').tBodies[0].innerHTML = casos.map(([n, fu, c, e, tol]) => { const d = Math.abs(c - e) / Math.abs(e) * 100, pasa = d <= tol; ok += pasa; return `<tr><td>${n}</td><td>${fu}</td><td class="n">${f(c, 3)}</td><td class="n">${f(e, 3)}</td><td class="n">${f(d, 2)}</td><td class="${pasa ? 'ok' : 'bad'}">${pasa ? 'OK' : 'REVISAR'}</td></tr>`; }).join('');
   $('verRes').innerHTML = `<b class="${ok === casos.length ? 'ok' : 'bad'}">${ok} / ${casos.length} casos verificados</b>`;
 })();
+let EJ = [], APR = null;
+function cargarEj() { const id = $('selEj').value; if (!id) { cargarEjemplo(); return; } const e = EJ.find(x => x.id === id); if (e && e.proyecto) { poner(Object.assign({ propietario: '', direccion: '', instalador: '', registro: '', clase: 'Clase 3', accesorios_pct: 0, simultaneidad: 1, tempC: '' }, e.proyecto)); calcular(); ir('res'); } }
+fetch('data/ejercicios.json').then(r => r.json()).then(d => { EJ = d;
+  d.filter(e => e.proyecto).forEach(e => $('selEj').add(new Option(e.id + ' · ' + e.titulo, e.id)));
+  $('ejercicios').innerHTML = d.map(e => `<div class="card"><h2><span class="n">${e.id.slice(1)}</span>${e.titulo}</h2><p class="note">${e.tema}</p><p>${e.enunciado}</p>
+    <details><summary><b>Ver solución paso a paso</b></summary><ol>${e.pasos.map(x => `<li>${x}</li>`).join('')}</ol><div class="tip"><b>Respuesta:</b> ${e.respuesta}</div><div class="tip" style="background:#fdecea"><b>Ojo:</b> ${e.ojo}</div></details>
+    ${e.proyecto ? `<button class="btn sec" onclick="$('selEj').value='${e.id}';cargarEj()">Abrir en la calculadora</button>` : ''}</div>`).join(''); }).catch(() => $('ejercicios').innerHTML = '<p class="note">Los ejercicios se cargan desde data/ejercicios.json (requiere abrir la página desde la web).</p>');
+fetch('data/aprendizaje.json').then(r => r.json()).then(d => { APR = d;
+  $('glosario').innerHTML = '<table class="t"><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody>' + d.glosario.map(([t, x]) => `<tr><td><b>${t}</b></td><td>${x}</td></tr>`).join('') + '</tbody></table>';
+  $('quiz').innerHTML = d.quiz.map(([q, ops], i) => `<div style="margin:10px 0"><b>${i + 1}. ${q}</b><div>${ops.map((o, j) => `<label style="display:inline-flex;gap:6px;margin:4px 14px 0 0;color:#0A2E3D;font-size:14px"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('')}</div><div class="note" id="qf${i}"></div></div>`).join(''); }).catch(() => {});
+function corregirQuiz() { if (!APR) return; let ok = 0; APR.quiz.forEach(([q, ops, c, ex], i) => { const r = document.querySelector(`input[name=q${i}]:checked`); const bien = r && +r.value === c; ok += bien; $('qf' + i).innerHTML = (bien ? '<span class="ok">✔ Correcto.</span> ' : `<span class="bad">✖ Respuesta: ${ops[c]}.</span> `) + ex; }); $('quizRes').innerHTML = `<b>${ok} / ${APR.quiz.length}</b> correctas`; }
 cargarEjemplo(); notaGas(); calcular();
 </script>
 </body>

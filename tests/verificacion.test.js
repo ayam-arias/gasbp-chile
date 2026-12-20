@@ -76,5 +76,24 @@ check('Instalación nueva: tiempo mínimo 15 min', h.nueva.t_min, 15, 0);
 check('Tiempo f.11 con 0,2 m³ → 42,8 min', G.calcularHermeticidad(0.2, 2.75).nueva.t_min, 42.8, 1e-9);
 check('En uso: 45 L → 10 min', G.calcularHermeticidad(0.045, 2.75).enUso.t_min, 10, 0);
 
+console.log('\n11) Variación de presión por altura (D.S. 66 e.2): sube 12 m');
+const pz = JSON.parse(JSON.stringify(require('../data/ejemplo.json'))); pz.tramos[0].altura_m = 12;
+check('GLP (d = 1,5): pérdida de 72 Pa al subir', G.calcularRed(pz).tramos[0].dph, 72, 1e-9);
+pz.gas = 'NATURAL';
+check('GN (d = 0,59): ganancia de 59,04 Pa al subir', -G.calcularRed(pz).tramos[0].dph, 59.04, 1e-9);
+
+console.log('\n12) Ejercicios resueltos (data/ejercicios.json)');
+const EJ = require('../data/ejercicios.json'); const ej = id => EJ.find(e => e.id === id).proyecto;
+const cil = (p, c) => G.calcularCilindros({ potTotal_kW: p.artefactos.reduce((a, x) => a + x.kW, 0), tempC: N.TEMP_COMUNAS[p.comuna], cilindro: c, regimen: p.regimen, combinacion: p.combinacion, superficie_m2: p.superficie });
+check('E1: 4 cilindros tipo 45', cil(ej('E1'), 45).nTotal, 4, 0);
+check('E1: tipo 15 requiere 3 en descarga (> 2)', cil(ej('E1'), 15).nSeleccion, 3, 0);
+check('E2: 2 cilindros tipo 45', cil(ej('E2'), 45).nTotal, 2, 0);
+check('E2: 4 cilindros tipo 15', cil(ej('E2'), 15).nTotal, 4, 0);
+check('E3: pérdida máxima 60,29 Pa', G.calcularRed(ej('E3')).dpMaxRed, 60.29, 0.001);
+const r4 = G.calcularRecintos(ej('E4').recintos, ej('E4').artefactos, 'LICUADO');
+check('E4: ventilación requerida 116 cm²', r4.recintos[0].Sreq, 116, 0);
+check('E4: conducto 115 mm', r4.conductos[0].dMin_mm, 115, 0);
+check('E5: volumen de la red E3 = 7,82 L', G.calcularRed(ej('E3')).volumenRed_m3 * 1000, 7.82, 0.001);
+
 console.log(`\nResultado: ${ok} correctas, ${fail} fallidas`);
 process.exit(fail ? 1 : 0);

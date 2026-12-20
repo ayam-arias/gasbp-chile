@@ -6,6 +6,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.comments import Comment
 from openpyxl.formatting.rule import CellIsRule, FormulaRule
+from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -259,7 +260,7 @@ ART_KW, ART_RUTA = ART('C'), ART('F')
 S = wb.create_sheet('TRAMOS', 2)
 titulo(S, 'CÁLCULO DE TUBERÍAS POR TRAMO — POLE MODIFICADA + LONGITUD EQUIVALENTE + VERIFICACIÓN D.S. 66 f.2',
        'Δp = L·[P/(C·K·D^2,5)]². Paso 1: diámetro provisorio con longitudes reales. Paso 2: se suman accesorios (codo 90° = 30 D, codo 45° = 14 D, tee directa = 20 D, tee 90° = 60 D, llave = 100 D) y se elige el diámetro definitivo.', 30)
-hdr = ['Tramo', 'Desde nodo', 'Hasta nodo', 'Largo real (m)', 'Diámetro (selección)', 'Desnivel h (m)', 'Codos 90°', 'Codos 45°', 'Tee directa', 'Tee 90°', 'Llaves',
+hdr = ['Tramo', 'Desde nodo', 'Hasta nodo', 'Largo real (m)', 'Diámetro (selección)', 'Desnivel h (m, + sube)', 'Codos 90°', 'Codos 45°', 'Tee directa', 'Tee 90°', 'Llaves',
        'Potencia (kW)', 'Potencia (Mcal/h)', 'Ø provisorio', 'L accesorios (m)', 'L cálculo (m)', 'Ø sugerido', 'Ø usado', 'D int (cm)', 'K',
        'Δp Pole (Pa)', 'Δp D.S.66 f.2 (Pa)', 'Δp altura (Pa)', 'Δp acumulada (Pa)', 'Caudal (m³/h)', 'Velocidad (m/s)', 'Presión final (Pa)', 'Verificación',
        'L acum. real (m)', 'L acum. cálculo (m)', 'Volumen (m³)', 'Ruta']
@@ -292,7 +293,7 @@ for i in range(NT):
     S.cell(r, 20, f'=IF({e},0,INDEX(TABLAS!{TUB_K},MATCH(R{r},TABLAS!{TUB},0)))')
     S.cell(r, 21, f'=IF({e},0,P{r}*(M{r}/({GAS_C}*T{r}*S{r}^2.5))^2)')
     S.cell(r, 22, f'=IF({e},0,{DREL}*P{r}*(L{r}/(TABLAS!$H$7*T{r}*{PCS_MJ}))^2/(S{r}*10)^5)')
-    S.cell(r, 23, f'=IF(OR({e},F{r}=""),0,12*(1-{DREL})*F{r})')
+    S.cell(r, 23, f'=IF(OR({e},F{r}=""),0,12*({DREL}-1)*F{r})')
     S.cell(r, 32, f'=IF({e},"","/"&' + '&"/"&'.join(f'{CL(X0+k)}{r}' for k in range(ANC)) + '&"/")')
     mask = f'({rng("C")}<>"")*ISNUMBER(SEARCH("/"&{rng("C")}&"/",AF{r}))'
     S.cell(r, 24, f'=IF({e},0,SUMPRODUCT(({rng("U")}+{rng("W")})*{mask}))')
@@ -554,7 +555,7 @@ K2.page_setup.fitToHeight = 1
 O = hoja_informe('INFORME O.C. 496', 2)
 put(O, 1, 1, 12, 'INFORME TÉCNICO DE LA INSTALACIÓN DE ARTEFACTOS A GAS O.C. N° 496/08', 'title'); O.row_dimensions[1].height = 24
 r = encab(O, 2) + 1
-NAO = 4
+NAO = 8
 for i in range(NAO):
     a = A0 + i
     rec = f'IFERROR(MATCH(ARTEFACTOS!$I${a},RECINTOS!$A${R0}:$A${R0+NR-1},0),0)'
@@ -641,6 +642,77 @@ for i, h in enumerate(hall):
         c = U.cell(r, 1 + j, v); c.font = fN; c.alignment = WRAP; c.border = BOX
     U.row_dimensions[r].height = 62
 
+
+# ======================= GRÁFICOS =======================
+GR = wb.create_sheet('GRÁFICOS')
+titulo(GR, 'GRÁFICOS DE LA RED', 'Pérdida de presión acumulada por tramo frente al admisible (D.S. 66 Tabla VIII) y velocidad por tramo.', 6)
+head(GR, 4, 1, ['Tramo', 'Δp acumulada (Pa)', 'Δp admisible (Pa)', 'Velocidad (m/s)'], [10, 18, 18, 16])
+for i in range(NT):
+    r = 5 + i; s_ = T0 + i
+    GR.cell(r, 1, f'=IF(TRAMOS!C{s_}="","",TRAMOS!A{s_}&"")')
+    GR.cell(r, 2, f'=IF(TRAMOS!C{s_}="","",TRAMOS!X{s_})').number_format = '0.00'
+    GR.cell(r, 3, f'=IF(TRAMOS!C{s_}="","",{DPMAX})').number_format = '0'
+    GR.cell(r, 4, f'=IF(TRAMOS!C{s_}="","",TRAMOS!Z{s_})').number_format = '0.00'
+nr = f'=COUNTIF(TRAMOS!C{T0}:C{T0+NT-1},"<>")'
+bc = BarChart(); bc.type = 'col'; bc.title = 'Pérdida acumulada por tramo vs. admisible'; bc.y_axis.title = 'Pa'; bc.x_axis.title = 'Tramo'
+bc.add_data(Reference(GR, min_col=2, min_row=4, max_row=4 + 12), titles_from_data=True)
+bc.set_categories(Reference(GR, min_col=1, min_row=5, max_row=4 + 12))
+bc.series[0].graphicalProperties.solidFill = '00A6C8'
+lc = LineChart(); lc.add_data(Reference(GR, min_col=3, min_row=4, max_row=4 + 12), titles_from_data=True)
+lc.series[0].graphicalProperties.line.solidFill = 'F7931E'; lc.series[0].graphicalProperties.line.width = 28000
+bc += lc
+for ch in (bc,):
+    ch.height = 9; ch.width = 18; ch.roundedCorners = False; ch.legend.position = 'b'; ch.legend.overlay = False
+    ch.x_axis.delete = False; ch.y_axis.delete = False
+GR.add_chart(bc, 'F4')
+vc = BarChart(); vc.type = 'col'; vc.title = 'Velocidad por tramo (m/s)'; vc.y_axis.title = 'm/s'
+vc.add_data(Reference(GR, min_col=4, min_row=4, max_row=4 + 12), titles_from_data=True); vc.set_categories(Reference(GR, min_col=1, min_row=5, max_row=4 + 12))
+vc.series[0].graphicalProperties.solidFill = '0A2E3D'; vc.height = 7; vc.width = 18; vc.roundedCorners = False; vc.legend = None; vc.x_axis.delete = False; vc.y_axis.delete = False
+GR.add_chart(vc, 'F23')
+GR.page_setup.orientation = 'landscape'; GR.sheet_properties.pageSetUpPr.fitToPage = True; GR.page_setup.fitToWidth = 1; GR.page_setup.fitToHeight = 1
+GR['A36'] = 'Los gráficos muestran los primeros 12 tramos de la hoja TRAMOS.'; GR['A36'].font = fSmall
+
+# ======================= EJERCICIOS =======================
+EJ = json.load(open(os.path.join(ROOT, 'data', 'ejercicios.json'), encoding='utf-8'))
+EX = wb.create_sheet('EJERCICIOS')
+titulo(EX, 'EJERCICIOS RESUELTOS — INSTALADOR CLASE 3', 'Resueltos con el mismo motor de cálculo y verificados con pruebas automáticas. Para recalcular, copie los datos en DATOS, ARTEFACTOS, TRAMOS y RECINTOS, o use "Cargar ejercicio" en la web.', 3)
+EX.column_dimensions['A'].width = 8; EX.column_dimensions['B'].width = 26; EX.column_dimensions['C'].width = 110
+r = 4
+for e in EJ:
+    EX.merge_cells(start_row=r, start_column=1, end_row=r, end_column=3)
+    c = EX.cell(r, 1, f"{e['id']} · {e['titulo']}  ({e['tema']})"); c.font = Font(name=F, size=11, bold=True, color='FFFFFF'); c.fill = fillH; r += 1
+    for lab, val in [('Enunciado', e['enunciado'])] + [(f'Paso {i+1}', x) for i, x in enumerate(e['pasos'])] + [('Respuesta', e['respuesta']), ('Ojo', e['ojo'])]:
+        EX.cell(r, 2, lab).font = fB
+        cc = EX.cell(r, 3, val); cc.alignment = WRAP; cc.font = fB if lab == 'Respuesta' else fN
+        if lab == 'Respuesta': cc.fill = PatternFill('solid', fgColor='FEF0DC')
+        if lab == 'Ojo': cc.fill = PatternFill('solid', fgColor='FDECEA')
+        EX.row_dimensions[r].height = max(15, 15 * (len(val) // 120 + 1)); r += 1
+    r += 1
+
+# ======================= AUTOEVALUACIÓN y GLOSARIO =======================
+APR = json.load(open(os.path.join(ROOT, 'data', 'aprendizaje.json'), encoding='utf-8'))
+AQ = wb.create_sheet('AUTOEVALUACIÓN')
+titulo(AQ, 'AUTOEVALUACIÓN', 'Elija su respuesta en la columna amarilla (lista desplegable). La planilla corrige y explica.', 5)
+head(AQ, 4, 1, ['N°', 'Pregunta', 'Su respuesta', 'Resultado', 'Explicación'], [5, 60, 26, 14, 70])
+for i, (q, ops, ok, ex) in enumerate(APR['quiz']):
+    r = 5 + i
+    AQ.cell(r, 1, i + 1); AQ.cell(r, 2, q).alignment = WRAP; inp(AQ.cell(r, 3))
+    v = DataValidation(type='list', formula1='"' + ','.join(o.replace(',', '.') for o in ops) + '"', allow_blank=True); AQ.add_data_validation(v); v.add(f'C{r}')
+    AQ.cell(r, 7, ops[ok].replace(',', '.'))
+    AQ.cell(r, 4, f'=IF(C{r}="","",IF(C{r}=G{r},"CORRECTO","REVISAR"))').font = fB
+    AQ.cell(r, 5, f'=IF(C{r}="","",IF(C{r}=G{r},"","Respuesta: "&G{r}&". ")&"{ex}")').alignment = WRAP
+    AQ.row_dimensions[r].height = 30
+AQ.column_dimensions['G'].hidden = True
+n = len(APR['quiz'])
+AQ.cell(6 + n, 2, 'Puntaje').font = fB; out(AQ.cell(6 + n, 3), f'=COUNTIF(D5:D{4+n},"CORRECTO")&" / {n}"', None, True)
+AQ.conditional_formatting.add(f'D5:D{4+n}', CellIsRule(operator='equal', formula=['"CORRECTO"'], font=Font(name=F, bold=True, color='1B7F3B')))
+AQ.conditional_formatting.add(f'D5:D{4+n}', CellIsRule(operator='equal', formula=['"REVISAR"'], font=Font(name=F, bold=True, color='C0392B')))
+GL = wb.create_sheet('GLOSARIO')
+titulo(GL, 'GLOSARIO D.S. 66 — INSTALACIONES INTERIORES DE GAS', 'Términos usados en la memoria de cálculo y en el curso de Instalador Clase 3.', 2)
+head(GL, 4, 1, ['Término', 'Definición'], [32, 110])
+for i, (t, d) in enumerate(APR['glosario']):
+    GL.cell(5 + i, 1, t).font = fB; c = GL.cell(5 + i, 2, d); c.alignment = WRAP; c.font = fN
+
 # ======================= INSTRUCCIONES =======================
 H = wb.create_sheet('INSTRUCCIONES', 0)
 titulo(H, 'GasBP Chile · GeoIAN — CÓMO USAR ESTA PLANILLA', 'Calculadora web equivalente y código verificable: github.com/ayam-arias/gasbp-chile', 2)
@@ -651,6 +723,7 @@ pasos = ['DATOS: complete antecedentes, tipo de gas, datos de cilindros y textos
          'RECINTOS: dimensiones y ventilaciones de cada recinto; se verifica el volumen (Tabla XX, f.8) y la ventilación (Tablas XXI y XXII).',
          'CILINDROS y HERMETICIDAD: hojas de cálculo según el D.S. 66 art. 63 y 78.3.5 y el protocolo de la Res. 1250.',
          'INFORME (formato de la memoria original): hojas "MEMORIA DE CÁLCULO", "CÁLCULO DE CILINDROS" e "INFORME O.C. 496", listas para imprimir y firmar.',
+         'GRÁFICOS: pérdida acumulada y velocidad por tramo. EJERCICIOS, AUTOEVALUACIÓN y GLOSARIO: material de estudio.',
          'VERIFICACIÓN: contraste automático con tablas oficiales y ejemplos publicados. AUDITORÍA: diferencias con la memoria original.',
          'Celdas amarillas con texto azul = entrada · celestes = cálculo. No sobrescriba las celdas celestes.']
 for i, p_ in enumerate(pasos):
@@ -658,7 +731,7 @@ for i, p_ in enumerate(pasos):
     H.row_dimensions[4 + i].height = 30
 H.cell(14, 2, 'Herramienta de apoyo para estudio y diseño. El proyecto debe ser firmado por un instalador autorizado SEC y certificado por una entidad autorizada (Res. Ex. SEC 1250/2009).').font = fSmall
 
-order = ['INSTRUCCIONES', 'DATOS', 'ARTEFACTOS', 'TRAMOS', 'RECINTOS', 'CILINDROS', 'HERMETICIDAD', 'MEMORIA DE CÁLCULO', 'CÁLCULO DE CILINDROS', 'INFORME O.C. 496', 'VERIFICACIÓN', 'AUDITORÍA EXCEL BASE', 'TABLAS']
+order = ['INSTRUCCIONES', 'DATOS', 'ARTEFACTOS', 'TRAMOS', 'RECINTOS', 'CILINDROS', 'HERMETICIDAD', 'MEMORIA DE CÁLCULO', 'CÁLCULO DE CILINDROS', 'INFORME O.C. 496', 'GRÁFICOS', 'EJERCICIOS', 'AUTOEVALUACIÓN', 'GLOSARIO', 'VERIFICACIÓN', 'AUDITORÍA EXCEL BASE', 'TABLAS']
 wb._sheets = [wb[n] for n in order]
 for ws in wb.worksheets:
     for row in ws.iter_rows():

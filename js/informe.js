@@ -169,8 +169,49 @@
     return { nombre: 'INFORME O.C. 496', rows };
   }
 
+
+  // ---------- Esquema isométrico (SVG) ----------
+  const DIRV = { E: [0.866, 0.5], N: [0.866, -0.5], O: [-0.866, -0.5], S: [-0.866, 0.5], Arriba: [0, -1], Abajo: [0, 1] };
+  function isoSVG(red, p, opts = {}) {
+    const hijos = {}; red.tramos.forEach(t => (hijos[t.desde] = hijos[t.desde] || []).push(t));
+    const dirDe = {}; (p.tramos || []).forEach(t => { if (t.dir) dirDe[t.id] = t.dir; });
+    const pos = { [red.raiz]: [0, 0] }, segs = [];
+        (function walk(n, dPadre) {
+      (hijos[n] || []).forEach((t, i) => {
+        let d = dirDe[t.id];
+        if (!d) { const b = dPadre || 'E', h = (b === 'E' || b === 'O'); d = i === 0 ? b : (i === 1 ? (h ? 'N' : 'E') : (h ? 'S' : 'O')); }
+        const v = DIRV[d] || DIRV.E, L = Math.max(1, Math.min(+t.L, 12));
+        pos[t.hasta] = [pos[n][0] + v[0] * L, pos[n][1] + v[1] * L];
+        segs.push({ t, a: pos[n], b: pos[t.hasta] });
+        walk(t.hasta, d === 'Arriba' || d === 'Abajo' ? dPadre || 'E' : d);
+      });
+    })(red.raiz, null);
+    const xs = Object.values(pos).map(q => q[0]), ys = Object.values(pos).map(q => q[1]);
+    const W = opts.w || 900, H = opts.h || 520, pad = 60, padR = 170;
+    const sx = (W - pad - padR) / Math.max(1e-6, Math.max(...xs) - Math.min(...xs)), sy = (H - 2 * pad) / Math.max(1e-6, Math.max(...ys) - Math.min(...ys));
+    const k = Math.min(sx, sy, 60), ox = pad - Math.min(...xs) * k + ((W - pad - padR) - (Math.max(...xs) - Math.min(...xs)) * k) / 2, oy = pad - Math.min(...ys) * k + ((H - 2 * pad) - (Math.max(...ys) - Math.min(...ys)) * k) / 2;
+    const P = q => [ox + q[0] * k, oy + q[1] * k];
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" style="background:#fff;font-family:Arial">`;
+    // trama isométrica
+    for (let i = -20; i <= 40; i++) { const x = i * 40; s += `<line x1="${x}" y1="0" x2="${x + H * 1.732}" y2="${H}" stroke="#EEF5F8"/><line x1="${x}" y1="0" x2="${x - H * 1.732}" y2="${H}" stroke="#EEF5F8"/>`; }
+    segs.forEach(({ t, a, b }) => { const [x1, y1] = P(a), [x2, y2] = P(b); const r = red.tramos.find(z => z.id === t.id) || {};
+      s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${r.cumple === false ? '#C0392B' : '#00A6C8'}" stroke-width="${3 + (r.d_cm || 1)}" stroke-linecap="round"/>`;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / len * 16, ny = (x2 - x1) / len * 16;
+      const lx = mx + (ny > 0 ? -nx : nx), ly = my + (ny > 0 ? -ny : ny);
+      s += `<text x="${lx}" y="${ly - 4}" text-anchor="middle" font-size="12" fill="#0A2E3D" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${t.id} · ${r.diam || ''}"</text><text x="${lx}" y="${ly + 10}" text-anchor="middle" font-size="11" fill="#5C677D" stroke="#fff" stroke-width="4" paint-order="stroke">${String(t.L).replace('.', ',')} m</text>`; });
+    Object.entries(pos).forEach(([n, q]) => { const [x, y] = P(q); s += `<circle cx="${x}" cy="${y}" r="10" fill="${n === red.raiz ? '#F7931E' : '#0A2E3D'}"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" fill="#fff">${n}</text>`;
+      const a = (p.artefactos || []).filter(z => String(z.nodo) === String(n)); if (a.length) s += `<text x="${x + 14}" y="${y + 22}" font-size="12" fill="#0A2E3D" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${a.map(z => z.nombre + ' ' + z.kW + ' kW').join(', ')}</text>`; });
+    s += `<g transform="translate(40,${H - 30})"><line x1="0" y1="0" x2="26" y2="15" stroke="#5C677D"/><text x="30" y="20" font-size="10" fill="#5C677D">E</text><line x1="0" y1="0" x2="26" y2="-15" stroke="#5C677D"/><text x="30" y="-14" font-size="10" fill="#5C677D">N</text><line x1="0" y1="0" x2="0" y2="-28" stroke="#5C677D"/><text x="4" y="-30" font-size="10" fill="#5C677D">Arriba</text></g>`;
+    return s + '</svg>';
+  }
+  function hojaIso(p, red) {
+    const rows = [titulo('ESQUEMA ISOMÉTRICO DE LA RED'), ...encabezado(p), vacia()];
+    const fin = [vacia(), texto('Esquema referencial sin escala (largos limitados a 12 m por tramo para la legibilidad). Nodo naranjo = medidor o regulador. Las direcciones se definen por tramo (E, N, O, S, Arriba, Abajo).', 'small'), ...firma(p)];
+    return { nombre: 'ESQUEMA ISOMÉTRICO', rows, svg: isoSVG(red, p), fin };
+  }
+
   function construir(p, res) {
-    return [hojaMemoria(p, res.red), hojaCilindros(p, res.red, res.cil, res.T), hojaOC496(p, res.red, res.rec)];
+    return [hojaMemoria(p, res.red), hojaCilindros(p, res.red, res.cil, res.T), hojaOC496(p, res.red, res.rec), hojaIso(p, res.red)];
   }
 
   // ---------- render HTML ----------
@@ -202,8 +243,9 @@
   }
   function aHTML(hojas) {
     const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    return `<style>${CSS}</style>` + hojas.map(h => `<div class="gi-hoja"><table><colgroup>${'<col>'.repeat(COLS)}</colgroup>${h.rows.map(r =>
-      `<tr>${r.map(x => x.s === 'none' ? `<td colspan="${x.span}"></td>` : `<td colspan="${x.span}" class="gi-${x.s}">${esc(fmtNum(x.v, x.fmt))}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');
+    const tab = rows => `<table><colgroup>${'<col>'.repeat(COLS)}</colgroup>${rows.map(r =>
+      `<tr>${r.map(x => x.s === 'none' ? `<td colspan="${x.span}"></td>` : `<td colspan="${x.span}" class="gi-${x.s}">${esc(fmtNum(x.v, x.fmt))}</td>`).join('')}</tr>`).join('')}</table>`;
+    return `<style>${CSS}</style>` + hojas.map(h => `<div class="gi-hoja">${tab(h.rows)}${h.svg ? `<div style="margin:8px 0;border:1px solid #d6e2e8">${h.svg}</div>` + tab(h.fin) : ''}</div>`).join('');
   }
 
   // ---------- XLSX (ExcelJS) ----------
@@ -233,7 +275,7 @@
       signline: { border: { bottom: { style: 'medium', color: { argb: 'FF' + PAL.oscuro } } } },
       signc: { font: F({ bold: true }), fill: solid(PAL.naranjaClaro), alignment: { horizontal: 'center' } }
     };
-    hojas.forEach(h => {
+    hojas.filter(h => !h.svg).forEach(h => {
       const ws = wb.addWorksheet(h.nombre, { pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } }, views: [{ showGridLines: false }] });
       ws.columns = Array.from({ length: COLS }, () => ({ width: 10.5 }));
       h.rows.forEach((r, i) => {
@@ -257,6 +299,6 @@
     return wb;
   }
 
-  const API = { construir, aHTML, aXLSX, EVAC_DEF, PAL };
+  const API = { construir, aHTML, aXLSX, isoSVG, EVAC_DEF, PAL };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.INFORME = API;
 })(this);
