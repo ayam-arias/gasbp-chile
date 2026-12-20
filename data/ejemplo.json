@@ -1,0 +1,15 @@
+{
+  "proyecto": "Ejemplo memoria original (calefón 30 kW + estufa 2 kW)",
+  "comuna": "Conchalí",
+  "gas": "LICUADO",
+  "accesorios_pct": 0,
+  "artefactos": [
+    {"id": "A1", "nombre": "Calefón", "tipo": "Calefón", "kW": 30, "nodo": "3"},
+    {"id": "A2", "nombre": "Estufa", "tipo": "Estufa", "kW": 2, "nodo": "4"}
+  ],
+  "tramos": [
+    {"id": "T1", "desde": "1", "hasta": "2", "L": 5, "diam": "3/4"},
+    {"id": "T2", "desde": "2", "hasta": "3", "L": 3, "diam": "1/2"},
+    {"id": "T3", "desde": "2", "hasta": "4", "L": 2, "diam": "1/2"}
+  ]
+}

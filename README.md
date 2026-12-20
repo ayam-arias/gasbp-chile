@@ -1,0 +1,50 @@
+# GasBP Chile — Memoria de cálculo de gas en baja presión (D.S. 66)
+
+[![Verificación](https://github.com/ayam-arias/gasbp-chile/actions/workflows/verificacion.yml/badge.svg)](https://github.com/ayam-arias/gasbp-chile/actions)
+
+Herramienta **abierta y verificable** para dimensionar instalaciones interiores de gas en baja presión con cobre tipo L y calcular cilindros de GLP según la normativa chilena (SEC).
+
+🔗 **Calculadora en línea:** https://ayam-arias.github.io/gasbp-chile/
+
+## Qué hace
+- **Red de tuberías.** Usa la fórmula de Pole modificada (SEC/PROCOBRE) y la contrasta con la fórmula f.2 del D.S. 66, art. 45.2.9.
+- **Potencias por tramo.** Las suma de forma automática aguas abajo; usted solo describe la red con nodos.
+- **Pérdida de presión.** La acumula por la ruta real y verifica la Tabla VIII (GLP 150 Pa; GN y GC 120 Pa).
+- **Diámetro sugerido.** Propone el menor diámetro comercial que cumple la pérdida unitaria de diseño.
+- **Ajustes de diseño.** Incluye % por accesorios, desnivel (12·(1−d)·h), caudal, velocidad y presión final.
+- **Cilindros de GLP (art. 63).** Toma la razón de vaporización de la Tabla XVIII y el consumo de la Tabla XVII según la comuna, la superficie y el régimen. Elige el mayor de ambos y lo duplica.
+- **Informe imprimible.** Incluye una huella de verificación y permite exportar CSV y JSON.
+
+## Contenido
+| Ruta | Descripción |
+|---|---|
+| `index.html` | Calculadora web (GitHub Pages), sin dependencias |
+| `js/normativa.js` | Tablas y constantes normativas con su fuente |
+| `js/gascalc.js` | Motor de cálculo (navegador y Node) |
+| `tests/verificacion.test.js` | 57 pruebas contra valores publicados |
+| `excel/Memoria_Calculo_Gas_BP.xlsx` | Planilla "inteligente" para uso local (fórmulas nativas, sin macros) |
+| `excel/build_excel.py` | Script que genera la planilla |
+| `data/ejemplo.json` | Proyecto de ejemplo (memoria original) |
+| `data/auditoria.json` | Hallazgos sobre la memoria de cálculo original |
+| `docs/FUENTES.md` | Trazabilidad de cada dato a su norma |
+
+## Verificar usted mismo
+```bash
+node tests/verificacion.test.js        # 57 / 57 OK
+python excel/build_excel.py            # regenera la planilla
+```
+La planilla y la web usan las mismas fórmulas. En los escenarios de prueba ambas dan valores idénticos hasta el cuarto decimal.
+
+## Hallazgos sobre la memoria original
+Se encontraron 9 observaciones (ver `data/auditoria.json` y la hoja *AUDITORÍA EXCEL BASE*). Las principales:
+1. La cantidad de cilindros no se redondea ni se duplica, como exige el art. 63.3.5. La memoria informa 1,86; lo correcto es 2.
+2. La pérdida de presión se acumula entre ramales independientes.
+3. Para el GLP, el PCS usado en caudal y velocidad (28,6 Mcal/m³) no es coherente con la constante de Pole (≈ 22,4 Mcal/m³).
+4. La razón de vaporización y el consumo diario se escriben a mano, sin relación con la comuna ni con los artefactos.
+
+## Marco normativo
+D.S. 66/2007 (mod. D.S. 20/2008 y D.S. 13/2026) · D.S. 67 · D.S. 191/1995 · Res. Ex. SEC 1250/2009 · NCh 951 · PROCOBRE.
+
+> Herramienta de apoyo para estudio y diseño. El proyecto debe ser firmado por un instalador autorizado SEC y la instalación certificada por una entidad autorizada.
+
+Autor: Ian Arias Carrasco · **GeoIAN** · Licencia MIT

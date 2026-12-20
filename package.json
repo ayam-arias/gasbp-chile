@@ -1,0 +1,7 @@
+{
+  "name": "gasbp-chile",
+  "version": "1.0.0",
+  "description": "Memoria de cálculo abierta y verificable para redes de gas en baja presión y cilindros de GLP según D.S. 66 (SEC, Chile)",
+  "scripts": { "test": "node tests/verificacion.test.js" },
+  "license": "MIT"
+}
