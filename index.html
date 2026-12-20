@@ -3,86 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GasBP Chile · Memoria de cálculo de gas en baja presión (D.S. 66)</title>
-<meta name="description" content="Calculadora abierta y verificable de redes de gas en baja presión y cilindros de GLP según D.S. 66 (SEC, Chile).">
+<title>GasBP Chile · GeoIAN · Memoria de cálculo de gas en baja presión (D.S. 66)</title>
+<meta name="description" content="Calculadora abierta y verificable de redes de gas en baja presión, cilindros de GLP, recintos y ventilación (D.S. 66, SEC Chile), con informe en el formato de la memoria de cálculo.">
 <style>
-:root{--ink:#14213d;--mut:#5c677d;--line:#d8dee9;--bg:#f6f8fb;--card:#fff;--pri:#0b7a8a;--pri2:#0b3954;--acc:#f28c28;--ok:#1b7f3b;--bad:#c0392b;--in:#fff8e1}
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45}
-header{background:linear-gradient(120deg,var(--pri2),var(--pri));color:#fff;padding:22px 28px}
-header h1{margin:0;font-size:22px;letter-spacing:.2px}header p{margin:6px 0 0;opacity:.9;max-width:900px}
-.brand{font-weight:700}.brand b{color:var(--acc)}
-nav{display:flex;gap:4px;padding:0 24px;background:var(--pri2);flex-wrap:wrap}
-nav button{background:none;border:0;color:#cfe8ee;padding:12px 16px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
-nav button.on{color:#fff;border-color:var(--acc);font-weight:600}
-main{max-width:1280px;margin:0 auto;padding:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
-.card h2{margin:0 0 12px;font-size:16px;color:var(--pri2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
-input,select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--in);font-size:14px;color:#0033aa}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th{background:#e8f1f4;color:var(--pri2);font-weight:600;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);white-space:nowrap}
-td{padding:5px 6px;border-bottom:1px solid var(--line)}td input,td select{padding:5px 6px}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0}
-.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}.btn.x{background:none;color:var(--bad);padding:2px 8px;font-size:16px}
+:root{--osc:#0A2E3D;--cian:#00A6C8;--cian2:#E3F6FA;--nar:#F7931E;--nar2:#FEF0DC;--gris:#5C677D;--line:#d6e2e8;--bg:#f4f8fa;--ok:#1B7F3B;--bad:#C0392B}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--osc);background:var(--bg);font-size:14px;line-height:1.45}
+header{background:var(--osc);color:#fff;padding:18px 28px;display:flex;gap:18px;align-items:center}
+header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.85;max-width:880px;font-size:13px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.5px}.logo b{color:var(--nar)}
+nav{display:flex;gap:2px;padding:0 20px;background:#0d3a4d;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav button{background:none;border:0;color:#bfe6ef;padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:var(--nar);font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:16px;color:var(--osc);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--cian);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:12px;color:var(--gris);margin-bottom:3px}
+input,select,textarea{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fffdf8;font-size:14px;color:#0b4f8a;font-family:inherit}
+textarea{min-height:52px}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+.t th{background:var(--cian2);color:var(--osc);font-weight:600;text-align:left;padding:7px 5px;border-bottom:2px solid var(--cian);white-space:nowrap}
+.t td{padding:4px 5px;border-bottom:1px solid var(--line)}.t td input,.t td select{padding:5px}
+.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+input.xs{width:54px}input.s{width:78px}
+.btn{background:var(--cian);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0;font-weight:600}
+.btn.nar{background:var(--nar)}.btn.sec{background:#fff;color:var(--cian);border:1px solid var(--cian)}.btn.x{background:none;color:var(--bad);padding:2px 8px;font-size:16px}
 .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.kpi{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfe}.kpi .v{font-size:22px;font-weight:700;color:var(--pri2)}.kpi .l{font-size:12px;color:var(--mut)}
-.verdict{padding:14px 16px;border-radius:8px;font-weight:700;font-size:15px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfeff}.kpi .v{font-size:22px;font-weight:700}.kpi .l{font-size:12px;color:var(--gris)}
+.verdict{padding:13px 16px;border-radius:8px;font-weight:700;margin:12px 0}
 .verdict.ok{background:#e6f4ea;border:1px solid #b7dfc2}.verdict.bad{background:#fdecea;border:1px solid #f5c2bd}
-.note{font-size:12px;color:var(--mut)}.tab{display:none}.tab.on{display:block}
-.formula{font-family:Consolas,monospace;background:#f1f4f8;border-radius:6px;padding:8px 10px;display:inline-block;margin:4px 0}
-.scroll{overflow-x:auto}
+.note{font-size:12px;color:var(--gris)}.tab{display:none}.tab.on{display:block}.scroll{overflow-x:auto}
+.formula{font-family:Consolas,monospace;background:var(--cian2);border-radius:6px;padding:7px 10px;display:inline-block;margin:4px 0;color:var(--osc)}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.learn .card{margin:0;border-top:4px solid var(--cian)}.learn .card.o{border-top-color:var(--nar)}
+.learn ul{margin:6px 0 0;padding-left:18px}.learn li{margin:3px 0}
+.tip{background:var(--nar2);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
+footer{text-align:center;color:var(--gris);font-size:12px;padding:24px}
 svg text{font-family:Arial;font-size:12px}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}
-#informe .head{border-bottom:3px solid var(--pri2);margin-bottom:12px;padding-bottom:8px}
-@media print{header,nav,.noprint,footer{display:none!important}.tab{display:none!important}#tab-informe{display:block!important}main{padding:0}.card{border:0;padding:0}body{background:#fff}}
+@media print{header,nav,.noprint,footer{display:none!important}.tab{display:none!important}#tab-informe{display:block!important}main{padding:0;max-width:none}body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">GEO<b>IA</b>N · GasBP Chile</div>
-  <h1>Memoria de cálculo de redes de gas en baja presión y cilindros de GLP</h1>
-  <p>Fórmula de Pole modificada (SEC/PROCOBRE) con verificación por la fórmula f.2 del D.S. N°66/2007, cálculo de cilindros según el art. 63 e informe verificable. Código abierto: cada constante indica su fuente.</p>
+  <div class="logo"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2C10 2 3 9.5 3 19c0 12 17 27 17 27s17-15 17-27C37 9.5 30 2 20 2z" fill="none" stroke="#00A6C8" stroke-width="2.5"/><ellipse cx="20" cy="19" rx="10" ry="8" fill="none" stroke="#00A6C8" stroke-width="1.6"/><ellipse cx="20" cy="19" rx="5.5" ry="4.2" fill="none" stroke="#00A6C8" stroke-width="1.4"/><circle cx="20" cy="19" r="1.8" fill="#F7931E"/></svg><span>GEO<b>IA</b>N</span></div>
+  <div><h1>GasBP Chile · Memoria de cálculo de gas en baja presión</h1>
+  <p>Red de tuberías, cilindros de GLP, recintos, ventilación y hermeticidad según D.S. N°66/2007 (SEC). El informe sale en el formato de la memoria de cálculo: hoja de cálculo, cilindros e informe O.C. 496/08.</p></div>
 </header>
 <nav class="noprint">
-  <button data-t="datos" class="on">1 · Datos</button>
+  <button data-t="datos" class="on">1 · Proyecto</button>
   <button data-t="red">2 · Red y artefactos</button>
-  <button data-t="res">3 · Resultados</button>
-  <button data-t="informe">4 · Informe</button>
-  <button data-t="verif">5 · Verificación</button>
-  <button data-t="marco">6 · Marco normativo</button>
+  <button data-t="recintos">3 · Recintos (O.C. 496)</button>
+  <button data-t="res">4 · Resultados</button>
+  <button data-t="informe">5 · Informe</button>
+  <button data-t="verif">6 · Verificación</button>
+  <button data-t="aprende">7 · Aprende</button>
 </nav>
 <main>
-<!-- DATOS -->
 <section class="tab on" id="tab-datos">
-  <div class="card"><h2>I.- Antecedentes del proyecto</h2>
+  <div class="card"><h2><span class="n">1</span>Antecedentes del proyecto</h2>
     <div class="grid">
       <div><label>Nombre del proyecto</label><input id="proyecto"></div>
       <div><label>Propietario</label><input id="propietario"></div>
       <div><label>Dirección</label><input id="direccion"></div>
       <div><label>Comuna (define la temperatura de cálculo)</label><select id="comuna"></select></div>
+      <div><label>Teléfonos</label><input id="telefono"></div>
+      <div><label>E-mail</label><input id="email"></div>
       <div><label>Instalador responsable</label><input id="instalador"></div>
-      <div><label>N° registro SEC / Clase</label><input id="registro"></div>
+      <div><label>Reg. SEC</label><input id="registro"></div>
+      <div><label>Clase de licencia</label><select id="clase"><option>Clase 3</option><option>Clase 2</option><option>Clase 1</option></select></div>
     </div>
   </div>
-  <div class="card"><h2>II.- Gas y parámetros de diseño</h2>
+  <div class="card"><h2><span class="n">2</span>Gas y parámetros de diseño</h2>
     <div class="grid">
       <div><label>Tipo de gas</label><select id="gas"><option value="LICUADO">Gas licuado (GLP)</option><option value="NATURAL">Gas natural (RM)</option><option value="CIUDAD">Gas de ciudad (RM)</option></select></div>
       <div><label>Presión de entrada (kPa) — vacío = norma</label><input id="presion_kPa" type="number" step="0.01"></div>
       <div><label>Δp admisible (Pa) — vacío = Tabla VIII</label><input id="dpMax_Pa" type="number"></div>
       <div><label>PCS del gas (Mcal/m³) — vacío = referencia</label><input id="pcs_Mcal" type="number" step="0.01"></div>
       <div><label>Densidad relativa d — vacío = referencia</label><input id="d" type="number" step="0.01"></div>
-      <div><label>Incremento por accesorios (% longitud)</label><input id="accesorios_pct" type="number" value="0"></div>
+      <div><label>Incremento global por accesorios (%)</label><input id="accesorios_pct" type="number" value="0"></div>
       <div><label>Factor de simultaneidad (vivienda = 1,0)</label><input id="simultaneidad" type="number" step="0.01" value="1"></div>
     </div>
     <p class="note" id="gasNota"></p>
   </div>
-  <div class="card"><h2>III.- Cilindros de GLP (D.S. 66 art. 63)</h2>
+  <div class="card"><h2><span class="n">3</span>Cilindros de GLP (D.S. 66 art. 63)</h2>
     <div class="grid">
       <div><label>Superficie construida (m²)</label><input id="superficie" type="number" value="45"></div>
-      <div><label>Temperatura de cálculo (°C) — vacío = comuna</label><select id="tempC"><option value="">(según comuna)</option></select></div>
+      <div><label>Temperatura de cálculo — vacío = comuna</label><select id="tempC"><option value="">(según comuna)</option></select></div>
       <div><label>Tipo de cilindro</label><select id="cilindro"><option>45</option><option>15</option></select></div>
       <div><label>Régimen de consumo</label><select id="regimen"><option>Intermitente</option><option>Continuo</option></select></div>
       <div><label>Combinación de artefactos (Tabla XVII)</label><select id="combinacion"></select></div>
@@ -91,122 +99,155 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}
   <button class="btn" onclick="ir('red')">Continuar →</button>
 </section>
 
-<!-- RED -->
 <section class="tab" id="tab-red">
-  <div class="card"><h2>Artefactos (potencia nominal de placa, D.S. 66 b.1)</h2>
-    <div class="scroll"><table id="tArt"><thead><tr><th>ID</th><th>Artefacto</th><th>Potencia (kW)</th><th>Nodo de conexión</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="card"><h2><span class="n">4</span>Artefactos (potencia nominal de placa)</h2>
+    <div class="scroll"><table class="t" id="tArt"><thead><tr><th>ID</th><th>Artefacto</th><th>kW</th><th>Nodo</th><th>Tipo</th><th>Evacuación</th><th>Recinto</th><th>kW útil</th><th>Marca</th><th>Modelo</th><th>Serie</th><th>Cert. aprobación</th><th></th></tr></thead><tbody></tbody></table></div>
     <button class="btn sec" onclick="addArt()">+ Artefacto</button>
+    <p class="note">Tipo A: toma y descarga en el recinto (cocina, estufa). Tipo B: toma del recinto y evacúa por conducto (calefón tiro natural). Tipo C: cámara estanca. "kW útil" solo para tipo B (Tabla XXXIII); si se deja vacío se usa la nominal.</p>
   </div>
-  <div class="card"><h2>Tramos de tubería (cobre tipo L)</h2>
-    <p class="note">Describa la red como tramos <b>desde nodo → hasta nodo</b>. El nodo de abastecimiento (medidor o regulador) es el único que no aparece como "hasta". La potencia de cada tramo se suma sola con los artefactos aguas abajo. Use <b>AUTO</b> para que se proponga el diámetro mínimo.</p>
-    <div class="scroll"><table id="tTr"><thead><tr><th>Tramo</th><th>Desde</th><th>Hasta</th><th>Longitud (m)</th><th>Diámetro</th><th>Desnivel h (m)</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="card"><h2><span class="n">5</span>Tramos de cañería (cobre tipo L)</h2>
+    <p class="note">La red se describe por nodos: <b>desde → hasta</b>. El abastecimiento (medidor o regulador) es el único nodo que no aparece como "hasta". Los accesorios se convierten en longitud equivalente (codo 90° = 30 D, codo 45° = 14 D, tee paso directo = 20 D, tee a 90° = 60 D, llave = 100 D).</p>
+    <div class="scroll"><table class="t" id="tTr"><thead><tr><th>Tramo</th><th>Desde</th><th>Hasta</th><th>Largo (m)</th><th>Diámetro</th><th>Desnivel (m)</th><th>Codos 90°</th><th>Codos 45°</th><th>Tee directa</th><th>Tee 90°</th><th>Llaves</th><th></th></tr></thead><tbody></tbody></table></div>
     <button class="btn sec" onclick="addTr()">+ Tramo</button>
   </div>
   <div class="noprint">
-    <button class="btn" onclick="calcular();ir('res')">Calcular ▶</button>
+    <button class="btn" onclick="ir('recintos')">Continuar →</button>
+    <button class="btn nar" onclick="calcular();ir('res')">Calcular ▶</button>
     <button class="btn sec" onclick="cargarEjemplo()">Cargar ejemplo</button>
     <button class="btn sec" onclick="exportar()">Guardar proyecto (.json)</button>
     <label class="btn sec" style="display:inline-block">Abrir proyecto (.json)<input type="file" accept=".json" style="display:none" onchange="importar(this)"></label>
   </div>
 </section>
 
-<!-- RESULTADOS -->
-<section class="tab" id="tab-res"><div id="resultados"><div class="card">Ingrese los datos y presione <b>Calcular</b>.</div></div></section>
-
-<!-- INFORME -->
-<section class="tab" id="tab-informe">
-  <div class="noprint" style="margin-bottom:10px"><button class="btn" onclick="window.print()">Imprimir / guardar PDF</button><button class="btn sec" onclick="descargarCSV()">Descargar tabla de tramos (.csv)</button></div>
-  <div class="card" id="informe"><p>Calcule primero el proyecto.</p></div>
+<section class="tab" id="tab-recintos">
+  <div class="card"><h2><span class="n">6</span>Recintos de instalación (D.S. 66 art. 70)</h2>
+    <div class="scroll"><table class="t" id="tRec"><thead><tr><th>ID</th><th>Ubicación</th><th>Largo (m)</th><th>Ancho (m)</th><th>Alto (m)</th><th>Ventilación</th><th>Superior (cm²)</th><th>Inferior (cm²)</th><th>Conducto &gt; 3 m</th><th></th></tr></thead><tbody></tbody></table></div>
+    <button class="btn sec" onclick="addRec()">+ Recinto</button>
+    <p class="note">El volumen se calcula con una altura máxima de 2,4 m. La ventilación requerida usa la potencia de los artefactos de circuito abierto (A y B) del recinto.</p>
+  </div>
+  <div class="card"><h2><span class="n">7</span>Sistema de evacuación de gases (informe O.C. 496)</h2>
+    <div class="grid">
+      <div><label>Material del conducto</label><textarea id="ev_material"></textarea></div>
+      <div><label>Sección (ventilación a los 4 vientos)</label><textarea id="ev_seccion4v"></textarea></div>
+      <div><label>Diseño del conducto: sección</label><textarea id="ev_diseno"></textarea></div>
+      <div><label>Altura de la chimenea</label><textarea id="ev_altura"></textarea></div>
+      <div><label>Ubicación de terminales</label><textarea id="ev_terminales"></textarea></div>
+      <div><label>Distancia entre conductos</label><textarea id="ev_entreConductos"></textarea></div>
+      <div><label>Sombrerete</label><textarea id="ev_sombrerete"></textarea></div>
+      <div><label>Condiciones del fabricante</label><textarea id="ev_fabricante"></textarea></div>
+    </div>
+  </div>
+  <button class="btn nar" onclick="calcular();ir('res')">Calcular ▶</button>
 </section>
 
-<!-- VERIFICACIÓN -->
+<section class="tab" id="tab-res"><div id="resultados"><div class="card">Ingrese los datos y presione <b>Calcular</b>.</div></div></section>
+
+<section class="tab" id="tab-informe">
+  <div class="noprint card" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+    <button class="btn nar" onclick="window.print()">Imprimir / guardar PDF</button>
+    <button class="btn" onclick="descargarXLSX()">Descargar Excel (formato memoria)</button>
+    <button class="btn sec" onclick="exportar()">Guardar proyecto (.json)</button>
+    <span class="note">Tres hojas: memoria de cálculo, cálculo de cilindros e informe técnico O.C. 496/08. Huella de verificación: <b id="huella">—</b></span>
+  </div>
+  <div id="informe"><div class="card">Calcule primero el proyecto.</div></div>
+</section>
+
 <section class="tab" id="tab-verif">
   <div class="card"><h2>Verificación del motor contra valores publicados</h2>
-    <p class="note">Se ejecutan en su navegador las mismas pruebas de <code>tests/verificacion.test.js</code>. Cualquier persona puede repetirlas con <code>node tests/verificacion.test.js</code>.</p>
-    <div class="scroll"><table id="tVer"><thead><tr><th>Caso</th><th>Fuente</th><th>Calculado</th><th>Publicado</th><th>Dif. %</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Son las mismas pruebas de <code>tests/verificacion.test.js</code>, ejecutadas en su navegador. Puede repetirlas con <code>node tests/verificacion.test.js</code>.</p>
+    <div class="scroll"><table class="t" id="tVer"><thead><tr><th>Caso</th><th>Fuente</th><th>Calculado</th><th>Publicado</th><th>Dif. %</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
     <p id="verRes"></p>
   </div>
 </section>
 
-<!-- MARCO -->
-<section class="tab" id="tab-marco">
-  <div class="card"><h2>Fórmulas utilizadas</h2>
-    <p><b>Pole modificada</b> (SEC/PROCOBRE): <span class="formula">Δp = L · [ P / (C · K · D<sup>2,5</sup>) ]²</span> con P en Mcal/h, D en cm, L en m y Δp en Pa. C = 0,0017621 (GLP), 0,0011916 (GN), 0,00053417 (GC RM).</p>
-    <p><b>D.S. 66 art. 45.2.9 e.1, f.2</b>: <span class="formula">P = 2,68·10<sup>-7,5</sup> · K · [D⁵·Δp/(d·L)]<sup>0,5</sup> · PCS</span> con P en kW, D en mm y PCS en MJ/m³.</p>
-    <p><b>Variación por altura</b> (D.S. 66 e.2, obligatoria sobre 10 m): <span class="formula">Δp<sub>h</sub> = 12 · (1 − d) · h</span></p>
-    <p><b>Cilindros</b> (D.S. 66 art. 63): <span class="formula">N₁ = PIT / Rv</span> (Tabla XVIII) · <span class="formula">N₂ = Cd · 20 / (13,96 · p)</span> (Tabla XVII) → N = máx(⌈N₁⌉, ⌈N₂⌉); total = 2N.</p>
-    <p><b>Velocidad</b>: <span class="formula">v = Q / (π·D²/4) / 3600</span>, Q = P/PCS (m³/h).</p>
-  </div>
-  <div class="card"><h2>Fuentes</h2>
-    <ul>
-      <li>D.S. N°66/2007, Reglamento de Instalaciones Interiores y Medidores de Gas — <a href="https://www.bcn.cl/leychile/navegar?idNorma=263058" target="_blank">BCN Ley Chile</a>; modificado por el D.S. N°20/2008 (<a href="https://www.bcn.cl/leychile/navegar?idNorma=275296" target="_blank">BCN</a>) y el D.S. N°13/2026 (tuberías multicapa, <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/08/10/44521/01/2851196.pdf" target="_blank">Diario Oficial 10-08-2026</a>).</li>
-      <li>D.S. N°67, Reglamento de Servicio de Gas de Red — presiones de servicio en baja presión.</li>
-      <li>D.S. N°191/1995 — clasificación de instalaciones (Tipo 1, 2 y 3) y licencias de instaladores (Manual TC6 SEC).</li>
-      <li>Res. Ex. SEC N°1250/2009 — certificación e inspección periódica de instalaciones interiores de gas.</li>
-      <li>PROCOBRE — Guía de instalaciones de gas GLP en baja presión (tablas de cobre tipo L y fórmula de Pole modificada).</li>
-      <li>NCh 951 / ASTM B88 — tubos de cobre tipo L.</li>
-    </ul>
-    <p class="note">Herramienta de apoyo para estudio y diseño. El proyecto debe ser firmado por un instalador autorizado SEC.</p>
+<section class="tab" id="tab-aprende">
+  <div class="learn">
+    <div class="card"><h2>¿Por qué se pierde presión?</h2><p>El gas circula por diferencia de presión. En cada metro de cañería, en cada codo y en cada llave se gasta un poco de esa presión por roce. Si llega muy poca presión al artefacto, la llama se vuelve inestable.</p><div class="tip">Regla: la suma de pérdidas desde el medidor hasta <b>cada</b> artefacto ≤ 150 Pa (GLP) o 120 Pa (GN). D.S. 66 Tabla VIII.</div></div>
+    <div class="card"><h2>Fórmula de Pole modificada</h2><span class="formula">Δp = L · [P / (C·K·D^2,5)]²</span><ul><li>P en Mcal/h = kW × 0,86</li><li>D = diámetro interior en cm (cobre tipo L)</li><li>C = 0,0017621 GLP · 0,0011916 GN</li><li>K = 1.800 (3/8" a 1") … 2.420 (4")</li></ul><div class="tip">El D.S. 66 da la fórmula f.2 en kW. Ambas coinciden dentro de 0,3 %.</div></div>
+    <div class="card"><h2>Paso a paso de la red</h2><ul><li>1. Dibuje la red con nodos: el medidor es el nodo 1.</li><li>2. Sume la potencia aguas abajo de cada tramo.</li><li>3. Busque la ruta más larga: J = Δp admisible / L.</li><li>4. Elija el diámetro provisorio y sume los accesorios.</li><li>5. Recalcule J y elija el diámetro definitivo.</li><li>6. Verifique la Δp acumulada hasta cada artefacto.</li></ul></div>
+    <div class="card o"><h2>Cilindros de GLP</h2><span class="formula">N₁ = PIT / Rv</span> <span class="formula">N₂ = Cd·20 / (13,96·P)</span><p>Se toma el mayor, se redondea hacia arriba y <b>se multiplica por dos</b> (en uso + reposición, art. 63.3.5).</p><div class="tip">El frío reduce la vaporización: a −20 °C un cilindro de 45 kg entrega 17 kW (intermitente), frente a 44 kW a 15 °C.</div></div>
+    <div class="card o"><h2>Recintos y ventilación</h2><ul><li>Volumen con altura máxima de 2,4 m.</li><li>Tipo A (sin estufas): 8 m³ hasta 16 kW; sobre 16 kW, Pt − 8 (Tabla XX).</li><li>Estufas: V = Pt/0,093, mínimo 15 m³ (f.8).</li><li>Ventilación directa: 100 cm² hasta 25 kW; sobre 25 kW, 4·Pt (indirecta: 125 cm² o 5·Pt). Conducto de más de 3 m: +50 %.</li><li>GLP: abertura inferior a ≤ 15 cm del piso; superior a ≥ 1,80 m (Tabla XXII).</li></ul></div>
+    <div class="card o"><h2>Evacuación de gases</h2><ul><li>Descarga directa a fachada solo con potencia útil ≤ 24,4 kW (art. 81.4.1).</li><li>Diámetro mínimo: 83 mm (≤ 9,5 kW) … 139 mm (≤ 24,4 kW) (Tabla XXXIII).</li><li>Salida a 40 cm de ventanas, aberturas y paredes; 2,20 m sobre el suelo exterior.</li><li>Tramo recto vertical de al menos 2 diámetros a la salida del artefacto.</li></ul></div>
+    <div class="card"><h2>Prueba de hermeticidad</h2><ul><li><b>Instalación nueva</b> (art. 78.3.5): 1,5 × presión de servicio; estabilizar 15 min; duración = volumen (m³) × 214, entre 15 y 60 min; se aprueba con una caída ≤ 1 kPa.</li><li><b>Instalación en uso</b> (protocolo Res. 1250): a presión de servicio; caída máxima de 70 Pa en 5 min hasta 30 L, más 5 min por cada 30 L adicionales.</li><li>Use aire o nitrógeno, revise las uniones con agua jabonosa y deje registro.</li></ul><div class="tip">El curso usa 3 × la presión de servicio y no acepta caída: es más exigente que la norma.</div></div>
+    <div class="card"><h2>Soldadura fuerte (cobre)</h2><ul><li>Medir y cortar, quitar rebarba y limpiar.</li><li>Aplicar fundente en el tubo y el fitting y ensamblar.</li><li>Calentar de forma uniforme y aplicar el aporte de plata, que fluye por capilaridad.</li><li>Dejar enfriar y limpiar los restos de fundente.</li></ul><div class="tip">El D.S. 66 exige uniones soldadas para tuberías de cobre. Se declara en el TC6.</div></div>
+    <div class="card"><h2>Sellos de la instalación (Res. 1250)</h2><ul><li><b class="ok">Verde</b>: sin defectos; vigencia de 2 años.</li><li><b style="color:#b8860b">Amarillo</b>: defectos mayores o menores, sin defectos críticos.</li><li><b class="bad">Rojo</b>: uno o más defectos críticos.</li></ul><div class="tip">El instalador autorizado repara y la entidad certificadora vuelve a inspeccionar.</div></div>
+    <div class="card o"><h2>Calefón y cocina</h2><ul><li>Calefón tipo B tiro natural: collarín sellado, cortatiro, sensor de revoco, sonda de ionización.</li><li>Cocina tipo A: termocupla; 5 cm a muebles; recinto mínimo de 8 m³ con celosías de 150 cm².</li><li>Cambie los flexibles cada 5 años como máximo y los reguladores de cilindros de 5 a 15 kg cada 10 años.</li></ul><div class="tip">La mala combustión genera CO, un gas inodoro y mortal. La mantención es parte de la seguridad.</div></div>
+    <div class="card"><h2>Si hay olor a gas</h2><ul><li>Abra puertas y ventanas y cierre la llave del cilindro o del medidor.</li><li>Evacúe. No encienda luces ni use aparatos eléctricos, ni siquiera a pilas.</li><li>No fume ni use llamas para buscar la fuga.</li><li>Llame a un instalador autorizado por la SEC.</li></ul></div>
+    <div class="card"><h2>Fuentes</h2><ul><li><a href="https://www.bcn.cl/leychile/navegar?idNorma=263058" target="_blank">D.S. 66/2007</a> · <a href="https://www.bcn.cl/leychile/navegar?idNorma=275296" target="_blank">D.S. 20/2008</a> · <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/08/10/44521/01/2851196.pdf" target="_blank">D.S. 13/2026</a></li><li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1004657" target="_blank">Res. Ex. SEC 1250/2009</a> · O.C. SEC 496/2008</li><li>PROCOBRE, Guía GLP baja presión · <a href="docs/FUENTES.md">docs/FUENTES.md</a></li></ul></div>
   </div>
 </section>
 </main>
-<footer>GasBP Chile · Proyecto abierto GeoIAN · Licencia MIT · <a href="https://github.com/ayam-arias">github.com/ayam-arias</a></footer>
+<footer>GasBP Chile · Proyecto abierto <b>GeoIAN</b> · Licencia MIT · <a href="https://github.com/ayam-arias/gasbp-chile">github.com/ayam-arias/gasbp-chile</a></footer>
 
 <script src="js/normativa.js"></script>
 <script src="js/gascalc.js"></script>
+<script src="js/informe.js"></script>
 <script>
 const N = NORMATIVA, G = GASCALC, $ = id => document.getElementById(id);
 const f = (x, d = 2) => (x == null || isNaN(x)) ? '—' : Number(x).toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
 let ultimo = null;
-
-// pestañas
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => ir(b.dataset.t));
 function ir(t) { document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + t)); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); window.scrollTo(0, 0); }
 
-// listas
 Object.keys(N.TEMP_COMUNAS).sort((a, b) => a.localeCompare(b, 'es')).forEach(c => $('comuna').add(new Option(`${c} (${N.TEMP_COMUNAS[c]} °C)`, c)));
 N.XVIII_TEMPS.forEach(t => $('tempC').add(new Option(t + ' °C', t)));
 Object.keys(N.TABLA_XVII).forEach(c => $('combinacion').add(new Option(c, c)));
 const DIAMS = ['auto', ...N.TUBOS_COBRE_L.map(t => t.nom)];
+const EVK = ['material', 'seccion4v', 'diseno', 'altura', 'terminales', 'entreConductos', 'sombrerete', 'fabricante'];
 $('gas').onchange = notaGas;
 function notaGas() { const g = N.GASES[$('gas').value]; $('gasNota').textContent = `Referencia: ${g.presion_kPa} kPa · Δp máx ${g.dpMax_Pa} Pa · PCS ${g.pcs_Mcal} Mcal/m³ · d ${g.d} · C Pole ${g.polC}. ${g.nota}`; }
 
+const sel = (opts, v) => `<select>${opts.map(o => `<option ${String(v) === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+const inp = (v, cls = '', type = '') => `<input ${type ? `type="${type}" step="any"` : ''} class="${cls}" value="${v ?? ''}">`;
+const del = tr => { tr.querySelector('.x').onclick = () => tr.remove(); };
 function filaArt(a = {}) {
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td><input value="${a.id || ''}" style="width:60px"></td><td><input value="${a.nombre || ''}"></td><td><input type="number" step="0.1" value="${a.kW ?? ''}"></td><td><input value="${a.nodo || ''}" style="width:80px"></td><td><button class="btn x" title="Eliminar">✕</button></td>`;
-  tr.querySelector('button').onclick = () => tr.remove(); $('tArt').tBodies[0].appendChild(tr);
+  tr.innerHTML = `<td>${inp(a.id, 'xs')}</td><td>${inp(a.nombre)}</td><td>${inp(a.kW, 'xs', 'number')}</td><td>${inp(a.nodo, 'xs')}</td><td>${sel(['A', 'B', 'C'], a.tipoArt || 'A')}</td><td>${sel(['Sin conducto', 'Tiro natural', 'Forzado', 'Inducido', 'Balanceado'], a.evacuacion || 'Sin conducto')}</td><td>${inp(a.recinto, 'xs')}</td><td>${inp(a.kWutil, 'xs', 'number')}</td><td>${inp(a.marca, 's')}</td><td>${inp(a.modelo, 's')}</td><td>${inp(a.serie, 's')}</td><td>${inp(a.cert, 's')}</td><td><button class="btn x" title="Eliminar">✕</button></td>`;
+  del(tr); $('tArt').tBodies[0].appendChild(tr);
 }
 function filaTr(t = {}) {
   const tr = document.createElement('tr');
   const opts = DIAMS.map(d => `<option value="${d}" ${String(t.diam || 'auto') === d ? 'selected' : ''}>${d === 'auto' ? 'AUTO' : d + '"'}</option>`).join('');
-  tr.innerHTML = `<td><input value="${t.id || ''}" style="width:60px"></td><td><input value="${t.desde || ''}" style="width:70px"></td><td><input value="${t.hasta || ''}" style="width:70px"></td><td><input type="number" step="0.1" value="${t.L ?? ''}"></td><td><select>${opts}</select></td><td><input type="number" step="0.1" value="${t.altura_m ?? ''}"></td><td><button class="btn x" title="Eliminar">✕</button></td>`;
-  tr.querySelector('button').onclick = () => tr.remove(); $('tTr').tBodies[0].appendChild(tr);
+  tr.innerHTML = `<td>${inp(t.id, 'xs')}</td><td>${inp(t.desde, 'xs')}</td><td>${inp(t.hasta, 'xs')}</td><td>${inp(t.L, 's', 'number')}</td><td><select>${opts}</select></td><td>${inp(t.altura_m, 'xs', 'number')}</td>` +
+    ['codo90', 'codo45', 'teeDirecta', 'tee90', 'llave'].map(k => `<td>${inp(t[k], 'xs', 'number')}</td>`).join('') + `<td><button class="btn x" title="Eliminar">✕</button></td>`;
+  del(tr); $('tTr').tBodies[0].appendChild(tr);
+}
+function filaRec(r = {}) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${inp(r.id, 'xs')}</td><td>${inp(r.nombre)}</td><td>${inp(r.largo, 'xs', 'number')}</td><td>${inp(r.ancho, 'xs', 'number')}</td><td>${inp(r.alto, 'xs', 'number')}</td><td>${sel(['Directa', 'Indirecta'], r.ventilacion || 'Directa')}</td><td>${inp(r.sup_cm2, 's', 'number')}</td><td>${inp(r.inf_cm2, 's', 'number')}</td><td><input type="checkbox" style="width:auto" ${r.conductoLargo ? 'checked' : ''}></td><td><button class="btn x" title="Eliminar">✕</button></td>`;
+  del(tr); $('tRec').tBodies[0].appendChild(tr);
 }
 const addArt = () => filaArt({ id: 'A' + ($('tArt').tBodies[0].rows.length + 1) });
 const addTr = () => filaTr({ id: 'T' + ($('tTr').tBodies[0].rows.length + 1) });
+const addRec = () => filaRec({ id: 'R' + ($('tRec').tBodies[0].rows.length + 1), alto: 2.4 });
 
 function leer() {
   const v = id => $(id).value;
-  const arts = [...$('tArt').tBodies[0].rows].map(r => { const i = r.querySelectorAll('input'); return { id: i[0].value, nombre: i[1].value, kW: +i[2].value, nodo: i[3].value.trim() }; }).filter(a => a.nodo && a.kW > 0);
-  const trs = [...$('tTr').tBodies[0].rows].map(r => { const i = r.querySelectorAll('input'); return { id: i[0].value, desde: i[1].value.trim(), hasta: i[2].value.trim(), L: +i[3].value, diam: r.querySelector('select').value, altura_m: i[4].value === '' ? 0 : +i[4].value }; }).filter(t => t.desde && t.hasta && t.L > 0);
-  return {
-    proyecto: v('proyecto'), propietario: v('propietario'), direccion: v('direccion'), comuna: v('comuna'), instalador: v('instalador'), registro: v('registro'),
+  const vals = r => [...r.querySelectorAll('input,select')].map(e => e.type === 'checkbox' ? e.checked : e.value);
+  const arts = [...$('tArt').tBodies[0].rows].map(r => { const x = vals(r); return { id: x[0], nombre: x[1], kW: +x[2], nodo: x[3].trim(), tipoArt: x[4], evacuacion: x[5], recinto: x[6].trim(), kWutil: x[7], marca: x[8], modelo: x[9], serie: x[10], cert: x[11] }; }).filter(a => a.kW > 0);
+  const trs = [...$('tTr').tBodies[0].rows].map(r => { const x = vals(r); return { id: x[0], desde: x[1].trim(), hasta: x[2].trim(), L: +x[3], diam: x[4], altura_m: x[5] === '' ? 0 : +x[5], codo90: +x[6] || 0, codo45: +x[7] || 0, teeDirecta: +x[8] || 0, tee90: +x[9] || 0, llave: +x[10] || 0 }; }).filter(t => t.desde && t.hasta && t.L > 0);
+  const recs = [...$('tRec').tBodies[0].rows].map(r => { const x = vals(r); return { id: x[0].trim(), nombre: x[1], largo: +x[2], ancho: +x[3], alto: +x[4], ventilacion: x[5], sup_cm2: +x[6], inf_cm2: +x[7], conductoLargo: x[8] }; }).filter(r => r.id);
+  const evacuacion = {}; EVK.forEach(k => evacuacion[k] = $('ev_' + k).value);
+  return { proyecto: v('proyecto'), propietario: v('propietario'), direccion: v('direccion'), comuna: v('comuna'), telefono: v('telefono'), email: v('email'),
+    instalador: v('instalador'), registro: v('registro'), clase: v('clase'),
     gas: v('gas'), presion_kPa: v('presion_kPa'), dpMax_Pa: v('dpMax_Pa'), pcs_Mcal: v('pcs_Mcal'), d: v('d'),
     accesorios_pct: +v('accesorios_pct') || 0, simultaneidad: v('simultaneidad') === '' ? 1 : +v('simultaneidad'),
     superficie: +v('superficie'), tempC: v('tempC'), cilindro: +v('cilindro'), regimen: v('regimen'), combinacion: v('combinacion'),
-    artefactos: arts, tramos: trs
-  };
+    artefactos: arts, tramos: trs, recintos: recs, evacuacion };
 }
 function poner(p) {
-  ['proyecto', 'propietario', 'direccion', 'instalador', 'registro', 'presion_kPa', 'dpMax_Pa', 'pcs_Mcal', 'd', 'accesorios_pct', 'simultaneidad', 'superficie', 'tempC', 'regimen', 'combinacion'].forEach(k => { if (p[k] != null) $(k).value = p[k]; });
+  ['proyecto', 'propietario', 'direccion', 'telefono', 'email', 'instalador', 'registro', 'clase', 'presion_kPa', 'dpMax_Pa', 'pcs_Mcal', 'd', 'accesorios_pct', 'simultaneidad', 'superficie', 'tempC', 'regimen', 'combinacion'].forEach(k => { if (p[k] != null) $(k).value = p[k]; });
   if (p.comuna) $('comuna').value = p.comuna; if (p.gas) $('gas').value = p.gas; if (p.cilindro) $('cilindro').value = p.cilindro;
-  $('tArt').tBodies[0].innerHTML = ''; $('tTr').tBodies[0].innerHTML = '';
-  (p.artefactos || []).forEach(filaArt); (p.tramos || []).forEach(filaTr); notaGas();
+  const ev = Object.assign({}, INFORME.EVAC_DEF, p.evacuacion || {}); EVK.forEach(k => $('ev_' + k).value = ev[k]);
+  ['tArt', 'tTr', 'tRec'].forEach(t => $(t).tBodies[0].innerHTML = '');
+  (p.artefactos || []).forEach(filaArt); (p.tramos || []).forEach(filaTr); (p.recintos || []).forEach(filaRec); notaGas();
 }
 function cargarEjemplo() {
-  poner({ proyecto: 'Ejemplo: vivienda con calefón 30 kW y estufa 2 kW', propietario: 'Propietario de ejemplo', direccion: 'Dirección de ejemplo', comuna: 'Conchalí', instalador: 'Nombre instalador', registro: 'Clase 3', gas: 'LICUADO', accesorios_pct: 0, simultaneidad: 1, superficie: 45, tempC: '', cilindro: 45, regimen: 'Intermitente', combinacion: 'Calefón y Cocina',
-    artefactos: [{ id: 'A1', nombre: 'Calefón', kW: 30, nodo: '3' }, { id: 'A2', nombre: 'Estufa', kW: 2, nodo: '4' }],
-    tramos: [{ id: 'T1', desde: '1', hasta: '2', L: 5, diam: '3/4' }, { id: 'T2', desde: '2', hasta: '3', L: 3, diam: '1/2' }, { id: 'T3', desde: '2', hasta: '4', L: 2, diam: '1/2' }] });
+  poner({ proyecto: 'Ejemplo: vivienda con calefón 30 kW y estufa 2 kW', propietario: 'Propietario de ejemplo', direccion: 'Dirección de ejemplo', comuna: 'Conchalí', telefono: '', email: '', instalador: 'Nombre instalador', registro: '', clase: 'Clase 3',
+    gas: 'LICUADO', accesorios_pct: 0, simultaneidad: 1, superficie: 45, tempC: '', cilindro: 45, regimen: 'Intermitente', combinacion: 'Calefón y Cocina',
+    artefactos: [{ id: 'A1', nombre: 'Calefón', kW: 30, nodo: '3', tipoArt: 'B', evacuacion: 'Tiro natural', recinto: 'R1' }, { id: 'A2', nombre: 'Estufa', kW: 2, nodo: '4', tipoArt: 'A', evacuacion: 'Sin conducto', recinto: 'R2' }],
+    tramos: [{ id: 'T1', desde: '1', hasta: '2', L: 5, diam: '3/4' }, { id: 'T2', desde: '2', hasta: '3', L: 3, diam: '1/2' }, { id: 'T3', desde: '2', hasta: '4', L: 2, diam: '1/2' }],
+    recintos: [{ id: 'R1', nombre: 'Logia', largo: 2, ancho: 1.5, alto: 2.4, ventilacion: 'Directa', sup_cm2: 100, inf_cm2: 100 }, { id: 'R2', nombre: 'Living', largo: 4, ancho: 3.5, alto: 2.5, ventilacion: 'Directa', sup_cm2: 100, inf_cm2: 100 }] });
 }
 
 function calcular() {
@@ -216,120 +257,105 @@ function calcular() {
     const red = G.calcularRed(p);
     const T = p.tempC === '' ? N.TEMP_COMUNAS[p.comuna] : +p.tempC;
     const cil = p.gas === 'LICUADO' ? G.calcularCilindros({ potTotal_kW: red.potTotal_kW, tempC: T, cilindro: p.cilindro, regimen: p.regimen, combinacion: p.combinacion, superficie_m2: p.superficie }) : null;
-    ultimo = { p, red, cil, T, fecha: new Date() };
+    const rec = G.calcularRecintos(p.recintos, p.artefactos, p.gas);
+    const herm = G.calcularHermeticidad(red.volumenRed_m3, red.gas.presion_kPa);
+    ultimo = { p, red, cil, T, rec, herm, fecha: new Date() };
     pintar(); informe();
   } catch (e) { $('resultados').innerHTML = `<div class="card bad">Error: ${e.message}</div>`; }
 }
 
 function diagrama(red) {
-  // árbol simple: profundidad en x, orden en y
   const hijos = {}; red.tramos.forEach(t => (hijos[t.desde] = hijos[t.desde] || []).push(t));
   const pos = {}; let y = 0;
   (function lay(n, x) { const h = hijos[n] || []; if (!h.length) { pos[n] = [x, y++]; return; } h.forEach(t => lay(t.hasta, x + 1)); const ys = h.map(t => pos[t.hasta][1]); pos[n] = [x, (Math.min(...ys) + Math.max(...ys)) / 2]; })(red.raiz, 0);
   const W = 170, H = 60, mx = Math.max(...Object.values(pos).map(p => p[0])), my = Math.max(1, y);
   const P = n => [40 + pos[n][0] * W, 30 + pos[n][1] * H];
-  let s = `<svg viewBox="0 0 ${80 + mx * W + 120} ${my * H + 30}" width="100%" style="max-height:${my * H + 60}px">`;
-  red.tramos.forEach(t => { const [x1, y1] = P(t.desde), [x2, y2] = P(t.hasta); const c = t.cumple ? '#0b7a8a' : '#c0392b';
+  let s = `<svg viewBox="0 0 ${80 + mx * W + 140} ${my * H + 30}" width="100%" style="max-height:${my * H + 60}px">`;
+  red.tramos.forEach(t => { const [x1, y1] = P(t.desde), [x2, y2] = P(t.hasta); const c = t.cumple ? '#00A6C8' : '#C0392B';
     s += `<path d="M${x1} ${y1} H${x1 + (x2 - x1) / 2} V${y2} H${x2}" fill="none" stroke="${c}" stroke-width="${2 + t.d_cm}"/>`;
-    s += `<text x="${x1 + (x2 - x1) / 2 + 6}" y="${y2 - 10}" fill="#14213d" font-size="11">${t.id} · ${t.diam}" · ${f(t.L, 1)} m</text>`; });
-  Object.keys(pos).forEach(n => { const [x, yy] = P(n); s += `<circle cx="${x}" cy="${yy}" r="9" fill="${n === red.raiz ? '#f28c28' : '#0b3954'}"/><text x="${x}" y="${yy + 4}" fill="#fff" text-anchor="middle" font-size="10">${n}</text>`; });
-  const arts = ultimo.p.artefactos; Object.keys(pos).forEach(n => { const a = arts.filter(a => a.nodo === n); if (a.length) { const [x, yy] = P(n); s += `<text x="${x + 14}" y="${yy + 18}" fill="#5c677d">${a.map(a => a.nombre + ' ' + a.kW + ' kW').join(', ')}</text>`; } });
+    s += `<text x="${x1 + (x2 - x1) / 2 + 6}" y="${y2 - 10}" fill="#0A2E3D" font-size="11">${t.id} · ${t.diam}" · ${f(t.L, 1)} m</text>`; });
+  Object.keys(pos).forEach(n => { const [x, yy] = P(n); s += `<circle cx="${x}" cy="${yy}" r="9" fill="${n === red.raiz ? '#F7931E' : '#0A2E3D'}"/><text x="${x}" y="${yy + 4}" fill="#fff" text-anchor="middle" font-size="10">${n}</text>`; });
+  Object.keys(pos).forEach(n => { const a = ultimo.p.artefactos.filter(a => a.nodo === n); if (a.length) { const [x, yy] = P(n); s += `<text x="${x + 14}" y="${yy + 18}" fill="#5C677D">${a.map(a => a.nombre + ' ' + a.kW + ' kW').join(', ')}</text>`; } });
   return s + '</svg>';
 }
 
 function pintar() {
-  const { red, cil, T } = ultimo, g = red.gas;
-  const rows = red.tramos.map(t => `<tr><td>${t.id}</td><td>${t.desde} → ${t.hasta}</td><td class="n">${f(t.Le)}</td><td class="n">${f(t.kW)}</td><td class="n">${f(t.Pm)}</td><td>${t.sugerido}"</td><td><b>${t.diam}"</b></td><td class="n">${f(t.dp, 3)}</td><td class="n">${f(t.dp66, 3)}</td><td class="n">${f(t.dph, 2)}</td><td class="n"><b>${f(t.dpAcum)}</b></td><td class="n">${f(t.Q, 3)}</td><td class="n">${f(t.v)}</td><td class="n">${f(t.pFinal, 1)}</td><td class="${t.cumple ? 'ok' : 'bad'}">${t.cumple ? 'CUMPLE' : 'NO CUMPLE'}</td></tr>`).join('');
-  const cilHtml = cil ? `<div class="card"><h2>Cilindros de GLP — D.S. 66 art. 63</h2><table>
-    <tr><td>a) Razón de vaporización Rv (Tabla XVIII · cil. ${cil.cilindro} · ${cil.regimen} · ${cil.tempTablaXVIII} °C)</td><td class="n">${cil.Rv} kW</td></tr>
-    <tr><td>N₁ = PIT / Rv = ${f(red.potTotal_kW)} / ${cil.Rv}</td><td class="n">${f(cil.nVapExacto, 3)} → <b>${cil.nVap}</b></td></tr>
-    <tr><td>b) Consumo diario Cd (Tabla XVII · ${ultimo.p.combinacion} · nivel ${cil.nivelUsado} · ${cil.tempTablaXVII} °C)</td><td class="n">${f(cil.Cd, 1)} kW/día</td></tr>
-    <tr><td>N₂ = Cd × 20 / (13,96 × ${cil.kg})</td><td class="n">${f(cil.nConExacto, 3)} → <b>${cil.nCon}</b></td></tr>
-    <tr><td>N seleccionado = máx(N₁, N₂)</td><td class="n"><b>${cil.nSeleccion}</b></td></tr>
-    <tr><td><b>Total de cilindros (en uso + reposición, ×2)</b></td><td class="n"><b style="font-size:18px">${cil.nTotal}</b></td></tr>
-    ${cil.cilindro === 15 && cil.nSeleccion > 2 ? '<tr><td colspan=2 class="bad">Excede 2 cilindros tipo 15 en descarga (art. 62.5): use cilindros tipo 45.</td></tr>' : ''}
-  </table></div>` : '';
+  const { red, cil, T, rec, herm } = ultimo, g = red.gas;
+  const rows = red.tramos.map(t => `<tr><td>${t.id}</td><td>${t.desde} → ${t.hasta}</td><td class="n">${f(t.L)}</td><td class="n">${f(t.Lacc)}</td><td class="n">${f(t.Le)}</td><td class="n">${f(t.Pm)}</td><td>${t.sugerido}"</td><td><b>${t.diam}"</b></td><td class="n">${f(t.dp, 3)}</td><td class="n">${f(t.dp66, 3)}</td><td class="n">${f(t.dph)}</td><td class="n"><b>${f(t.dpAcum)}</b></td><td class="n">${f(t.Q, 3)}</td><td class="n">${f(t.v)}</td><td class="n">${f(t.pFinal, 1)}</td><td class="${t.cumple ? 'ok' : 'bad'}">${t.cumple ? 'CUMPLE' : 'NO CUMPLE'}</td></tr>`).join('');
+  const recRows = rec.recintos.map(r => `<tr><td>${r.id} · ${r.nombre}</td><td>${r.arts.join(', ') || '—'}</td><td class="n">${f(r.vol)}</td><td class="n">${f(r.volMin)}</td><td class="${r.cumpleVol ? 'ok' : 'bad'}">${r.cumpleVol ? 'CUMPLE' : 'NO CUMPLE'}</td><td class="n">${f(r.PtAB, 1)}</td><td class="n">${f(r.Sreq, 0)}</td><td class="n">${f(r.Sdisp, 0)}</td><td class="${r.cumpleVent ? 'ok' : 'bad'}">${r.cumpleVent ? 'CUMPLE' : 'NO CUMPLE'}</td></tr>`).join('');
+  const cond = rec.conductos.map(k => `<li><b>${k.nombre}</b> (${f(k.W, 1)} kW${k.estimado ? ', nominal' : ' útil'}): <span class="${k.dMin_mm ? '' : 'bad'}">${k.nota}</span></li>`).join('');
   $('resultados').innerHTML = `
   <div class="card"><h2>Resumen</h2>
     <div class="kpis">
       <div class="kpi"><div class="l">Potencia instalada</div><div class="v">${f(red.potTotal_kW)} kW</div><div class="l">${f(red.potTotal_Mcal)} Mcal/h</div></div>
       <div class="kpi"><div class="l">Δp máxima / admisible</div><div class="v">${f(red.dpMaxRed)} / ${g.dpMax_Pa} Pa</div><div class="l">${f(100 * red.dpMaxRed / g.dpMax_Pa, 0)} % utilizado</div></div>
-      <div class="kpi"><div class="l">Ruta crítica · pérdida unitaria</div><div class="v">${f(red.Lcrit, 1)} m</div><div class="l">${f(red.jDiseno)} Pa/m de diseño</div></div>
+      <div class="kpi"><div class="l">Ruta crítica (equivalente)</div><div class="v">${f(red.Lcrit, 1)} m</div><div class="l">J = ${f(red.jDiseno)} Pa/m</div></div>
       <div class="kpi"><div class="l">Temperatura de cálculo</div><div class="v">${T} °C</div><div class="l">${ultimo.p.comuna}</div></div>
-      ${cil ? `<div class="kpi"><div class="l">Cilindros tipo ${cil.cilindro}</div><div class="v">${cil.nTotal}</div><div class="l">${cil.nSeleccion} en uso + ${cil.nSeleccion} reposición</div></div>` : ''}
+      ${cil ? `<div class="kpi"><div class="l">Cilindros tipo ${cil.cilindro}</div><div class="v" style="color:#F7931E">${cil.nTotal}</div><div class="l">${cil.nSeleccion} en uso + ${cil.nSeleccion} reposición</div></div>` : ''}
     </div>
     <div class="verdict ${red.cumple ? 'ok' : 'bad'}">${red.cumple ? '✔ La red cumple la pérdida de presión admisible (D.S. 66 Tabla VIII).' : '✖ La red NO cumple: aumente el diámetro de los tramos marcados (vea el diámetro sugerido).'}</div>
-    <p class="note">${red.tipoInstalacion}. Gas: ${g.nombre} · presión ${g.presion_kPa} kPa · PCS ${g.pcs_Mcal} Mcal/m³ · d ${g.d}.</p>
+    <p class="note">${red.tipoInstalacion}. Gas: ${g.nombre} · ${g.presion_kPa} kPa · PCS ${g.pcs_Mcal} Mcal/m³ · d ${g.d}.</p>
   </div>
   <div class="card"><h2>Esquema de la red</h2>${diagrama(red)}<p class="note">Nodo naranjo = abastecimiento. El grosor de la línea es proporcional al diámetro y el rojo indica un tramo que no cumple.</p></div>
-  <div class="card"><h2>Cálculo por tramo</h2><div class="scroll"><table><thead><tr><th>Tramo</th><th>Nodos</th><th>L cálc. (m)</th><th>P (kW)</th><th>P (Mcal/h)</th><th>Ø sugerido</th><th>Ø usado</th><th>Δp Pole (Pa)</th><th>Δp f.2 (Pa)</th><th>Δp altura</th><th>Δp acum. (Pa)</th><th>Q (m³/h)</th><th>v (m/s)</th><th>P final (Pa)</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="note">Δp Pole = L·[P/(C·K·D^2,5)]² · Δp f.2 = contraste con D.S. 66 art. 45.2.9 e.1 · Ø sugerido = menor diámetro con Δp/L ≤ ${f(red.jDiseno)} Pa/m.</p></div>
-  ${cilHtml}`;
+  <div class="card"><h2>Cálculo por tramo</h2><div class="scroll"><table class="t"><thead><tr><th>Tramo</th><th>Nodos</th><th>L real</th><th>L acces.</th><th>L cálc.</th><th>P (Mcal/h)</th><th>Ø sug.</th><th>Ø usado</th><th>Δp Pole</th><th>Δp f.2</th><th>Δp altura</th><th>Δp acum.</th><th>Q (m³/h)</th><th>v (m/s)</th><th>P final (Pa)</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="card"><h2>Recintos, volumen y ventilación (Tablas XX, XXI y XXII)</h2><div class="scroll"><table class="t"><thead><tr><th>Recinto</th><th>Artefactos</th><th>V real (m³)</th><th>V mín (m³)</th><th>Volumen</th><th>Pt A+B (kW)</th><th>S req. (cm²)</th><th>S disp. (cm²)</th><th>Ventilación</th></tr></thead><tbody>${recRows || '<tr><td colspan=9>Sin recintos declarados</td></tr>'}</tbody></table></div>
+  <p class="note">${ultimo.p.gas === 'LICUADO' ? N.TABLA_XXII.masDenso : N.TABLA_XXII.menosDenso}</p>${cond ? `<p><b>Conductos de evacuación (Tabla XXXIII, art. 81.4.1)</b></p><ul>${cond}</ul>` : ''}</div>
+  <div class="card"><h2>Prueba de hermeticidad</h2><p>Volumen interior de la red: <b>${f(herm.vol_L, 2)} L</b> (${f(herm.vol_m3, 5)} m³).</p>
+    <table class="t"><thead><tr><th>Caso</th><th>Presión de prueba</th><th>Duración</th><th>Criterio de aprobación</th><th>Fuente</th></tr></thead><tbody>
+    <tr><td>Instalación nueva</td><td class="n">${f(herm.nueva.p_kPa)} kPa (1,5 × servicio)</td><td class="n">${f(herm.nueva.t_min, 0)} min (+15 min estabilización)</td><td>Caída ≤ 1 kPa</td><td>${herm.nueva.fuente}</td></tr>
+    <tr><td>Instalación en uso</td><td class="n">${f(herm.enUso.p_kPa)} kPa (servicio)</td><td class="n">${f(herm.enUso.t_min, 0)} min</td><td>Caída ≤ 70 Pa</td><td>${herm.enUso.fuente}</td></tr>
+    <tr><td>Criterio del curso</td><td class="n">${f(herm.curso.p_kPa)} kPa (3 × servicio)</td><td class="n">15 a 60 min</td><td>Sin caída</td><td>Módulo 4</td></tr></tbody></table></div>
+  ${cil ? `<div class="card"><h2>Cilindros de GLP — D.S. 66 art. 63</h2><table class="t">
+    <tr><td>a) Rv (Tabla XVIII · cil. ${cil.cilindro} · ${cil.regimen} · ${cil.tempTablaXVIII} °C)</td><td class="n">${cil.Rv} kW</td></tr>
+    <tr><td>N₁ = PIT / Rv = ${f(red.potTotal_kW)} / ${cil.Rv}</td><td class="n">${f(cil.nVapExacto, 3)} → <b>${cil.nVap}</b></td></tr>
+    <tr><td>b) Cd (Tabla XVII · ${ultimo.p.combinacion} · ${cil.nivelUsado} · ${cil.tempTablaXVII} °C)</td><td class="n">${f(cil.Cd, 1)} kW/día</td></tr>
+    <tr><td>N₂ = Cd × 20 / (13,96 × ${cil.kg})</td><td class="n">${f(cil.nConExacto, 3)} → <b>${cil.nCon}</b></td></tr>
+    <tr><td><b>Total = 2 × máx(N₁, N₂)</b></td><td class="n"><b style="font-size:18px;color:#F7931E">${cil.nTotal}</b></td></tr></table></div>` : ''}`;
 }
 
 function informe() {
-  const { p, red, cil, T, fecha } = ultimo, g = red.gas;
-  const filas = red.tramos.map(t => `<tr><td>${t.id}</td><td>${t.desde} → ${t.hasta}</td><td class="n">${f(t.Le)}</td><td>${t.diam}"</td><td class="n">${f(t.Pm)}</td><td class="n">${f(t.dp + t.dph)}</td><td class="n">${f(t.dpAcum)}</td><td class="n">${f(t.v)}</td><td class="${t.cumple ? 'ok' : 'bad'}">${t.cumple ? 'Cumple' : 'No cumple'}</td></tr>`).join('');
-  const artes = p.artefactos.map(a => `<tr><td>${a.id}</td><td>${a.nombre}</td><td class="n">${f(a.kW)}</td><td class="n">${f(a.kW * N.KW_A_MCALH)}</td><td>${a.nodo}</td></tr>`).join('');
-  const huella = hash(JSON.stringify({ p, dp: red.tramos.map(t => +t.dpAcum.toFixed(4)) }));
-  $('informe').innerHTML = `
-  <div class="head"><div class="brand" style="color:#0b3954">GEO<b style="color:#f28c28">IA</b>N · GasBP Chile</div>
-  <h2 style="margin:6px 0">INFORME DE MEMORIA DE CÁLCULO — INSTALACIÓN INTERIOR DE GAS EN BAJA PRESIÓN</h2>
-  <div class="note">Emitido el ${fecha.toLocaleString('es-CL')} · Huella de verificación: <b>${huella}</b></div></div>
-  <h3>I.- Antecedentes</h3><table>
-    <tr><td>Proyecto</td><td>${p.proyecto}</td><td>Propietario</td><td>${p.propietario}</td></tr>
-    <tr><td>Dirección</td><td>${p.direccion}, ${p.comuna}</td><td>Instalador</td><td>${p.instalador} · ${p.registro}</td></tr>
-    <tr><td>Gas</td><td>${g.nombre}</td><td>Clasificación</td><td>${red.tipoInstalacion}</td></tr></table>
-  <h3>II.- Parámetros de diseño</h3><table>
-    <tr><td>Presión de entrada</td><td>${f(g.presion_kPa)} kPa</td><td>Δp admisible</td><td>${g.dpMax_Pa} Pa (D.S. 66 Tabla VIII)</td></tr>
-    <tr><td>PCS / densidad relativa</td><td>${g.pcs_Mcal} Mcal/m³ / ${g.d}</td><td>Constante de Pole</td><td>${g.polC}</td></tr>
-    <tr><td>Accesorios / simultaneidad</td><td>${p.accesorios_pct} % / ${p.simultaneidad}</td><td>Temperatura de cálculo</td><td>${T} °C (${p.comuna})</td></tr></table>
-  <h3>III.- Artefactos</h3><table><thead><tr><th>ID</th><th>Artefacto</th><th>kW</th><th>Mcal/h</th><th>Nodo</th></tr></thead><tbody>${artes}
-    <tr><td></td><td><b>Total</b></td><td class="n"><b>${f(red.potTotal_kW)}</b></td><td class="n"><b>${f(red.potTotal_Mcal)}</b></td><td></td></tr></tbody></table>
-  <h3>IV.- Dimensionamiento de tuberías (cobre tipo L)</h3><table><thead><tr><th>Tramo</th><th>Nodos</th><th>L (m)</th><th>Ø</th><th>P (Mcal/h)</th><th>Δp tramo (Pa)</th><th>Δp acum. (Pa)</th><th>v (m/s)</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table>
-  <p>Pérdida de presión máxima de la red: <b>${f(red.dpMaxRed)} Pa</b> (${f(100 * red.dpMaxRed / g.dpMax_Pa, 0)} % del admisible). Presión mínima en artefacto: <b>${f(Math.min(...red.tramos.map(t => t.pFinal)), 1)} Pa</b>.</p>
-  ${cil ? `<h3>V.- Cilindros de GLP (D.S. 66 art. 63)</h3><table>
-    <tr><td>Por vaporización: ${f(red.potTotal_kW)} kW / ${cil.Rv} kW</td><td class="n">${cil.nVap}</td></tr>
-    <tr><td>Por consumo: ${f(cil.Cd, 1)} × 20 / (13,96 × ${cil.kg})</td><td class="n">${cil.nCon}</td></tr>
-    <tr><td><b>Cantidad total (×2: en uso + reposición)</b></td><td class="n"><b>${cil.nTotal} cilindros tipo ${cil.cilindro}</b></td></tr></table>` : ''}
-  <div class="verdict ${red.cumple ? 'ok' : 'bad'}">CONCLUSIÓN: ${red.cumple ? 'La instalación cumple la pérdida de presión admisible del D.S. N°66/2007.' : 'La instalación NO cumple; deben redimensionarse los tramos indicados.'}</div>
-  <p class="note">Métodos: fórmula de Pole modificada (SEC/PROCOBRE) con contraste D.S. 66 art. 45.2.9 f.2; cilindros D.S. 66 art. 63. Para verificar, cargue el proyecto (.json) en la calculadora pública (la huella debe coincidir) o replique los datos en la planilla Excel del repositorio. Herramienta de apoyo: no reemplaza la firma del instalador autorizado SEC ni la certificación de una entidad autorizada (Res. Ex. SEC 1250/2009).</p>
-  <br><table><tr><td style="border:0">______________________________<br>Firma instalador</td><td style="border:0">Nombre: ${p.instalador}<br>Registro SEC: ${p.registro}</td></tr></table>`;
+  const hojas = INFORME.construir(ultimo.p, ultimo);
+  ultimo.hojas = hojas;
+  $('informe').innerHTML = INFORME.aHTML(hojas);
+  $('huella').textContent = hash(JSON.stringify({ p: ultimo.p, dp: ultimo.red.tramos.map(t => +t.dpAcum.toFixed(4)) }));
 }
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ('00000000' + (h >>> 0).toString(16)).slice(-8).toUpperCase(); }
-
-function exportar() { const b = new Blob([JSON.stringify(leer(), null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'proyecto_gas.json'; a.click(); }
-function importar(inp) { const r = new FileReader(); r.onload = () => { poner(JSON.parse(r.result)); }; r.readAsText(inp.files[0]); }
-function descargarCSV() {
-  if (!ultimo) return; const h = 'Tramo;Desde;Hasta;L_calc_m;P_kW;P_Mcalh;Diametro;Dp_Pole_Pa;Dp_DS66_Pa;Dp_altura_Pa;Dp_acum_Pa;Q_m3h;v_ms;P_final_Pa;Estado';
-  const r = ultimo.red.tramos.map(t => [t.id, t.desde, t.hasta, t.Le, t.kW, t.Pm, t.diam + '"', t.dp, t.dp66, t.dph, t.dpAcum, t.Q, t.v, t.pFinal, t.cumple ? 'CUMPLE' : 'NO CUMPLE'].map(x => typeof x === 'number' ? x.toFixed(4).replace('.', ',') : x).join(';'));
-  const b = new Blob(['\ufeff' + [h, ...r].join('\n')], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'tramos.csv'; a.click();
+function cargarExcelJS() { return window.ExcelJS ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'js/vendor/exceljs.min.js'; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+async function descargarXLSX() {
+  if (!ultimo) { calcular(); if (!ultimo) return; }
+  await cargarExcelJS();
+  const wb = INFORME.aXLSX(ultimo.hojas, window.ExcelJS);
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = 'Memoria_Calculo_' + (ultimo.p.proyecto || 'proyecto').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_').slice(0, 40) + '.xlsx'; a.click();
 }
+function exportar() { const b = new Blob([JSON.stringify(leer(), null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'proyecto_gas.json'; a.click(); }
+function importar(inp) { const r = new FileReader(); r.onload = () => poner(JSON.parse(r.result)); r.readAsText(inp.files[0]); }
 
-// verificación en navegador
 (function verif() {
   const C = 0.0017621, CG = 0.0011916, t = G.tubo;
   const casos = [
     ['GLP 3/4" Δp/L=1 → P (Mcal/h)', 'PROCOBRE Tabla 1', G.potPole(1, 1, t('3/4'), C), 18, 3],
     ['GLP 1" Δp/L=25 → P', 'PROCOBRE Tabla 1', G.potPole(1, 25, t('1'), C), 173, 3],
-    ['GLP 2" Δp/L=4 → P', 'PROCOBRE Tabla 1', G.potPole(1, 4, t('2'), C), 434, 3],
     ['GLP 4" Δp/L=25 → P', 'PROCOBRE Tabla 1', G.potPole(1, 25, t('4'), C), 6608, 3],
     ['GN 3/4" Δp/L=25 → P', 'PROCOBRE Tabla 5', G.potPole(1, 25, t('3/4'), CG), 60, 3],
-    ['GN 3" Δp/L=4 → P', 'PROCOBRE Tabla 5', G.potPole(1, 4, t('3'), CG), 853, 3],
     ['Ej.1 Δp 1 1/2", 360 Mcal/h, 10 m', 'PROCOBRE p.62', G.dpPole(10, 360, t('1 1/2'), C), 130.207, 0.5],
     ['Ej.4 P 1 1/4", 20 m, 140 Pa', 'PROCOBRE p.63', G.potPole(20, 140, t('1 1/4'), C), 171, 1],
     ['Memoria original tramo 1-2 (Pa)', 'Excel base', G.dpPole(5, 27.52, t('3/4'), C), 11.9408, 0.01],
     ['Memoria original tramo 2-3 (Pa)', 'Excel base', G.dpPole(3, 25.8, t('1/2'), C), 39.0908, 0.01],
     ['Pole vs f.2 D.S. 66 (GLP 1", 15 m, 50 kW)', 'D.S. 66 e.1', G.dpDS66(15, 50, t('1'), N.GASES.LICUADO), G.dpPole(15, 43, t('1'), C), 1],
     ['Rv cil. 45, 0 °C, intermitente (kW)', 'D.S. 66 Tabla XVIII', N.TABLA_XVIII[45].Intermitente[3], 34, 0],
-    ['Cilindros caso memoria original (total)', 'D.S. 66 art. 63', G.calcularCilindros({ potTotal_kW: 32, tempC: 5, cilindro: 45, regimen: 'Intermitente', combinacion: 'Calefón y Cocina', nivel: 'Bajo' }).nTotal, 2, 0]
+    ['Cilindros caso memoria original (total)', 'D.S. 66 art. 63', G.calcularCilindros({ potTotal_kW: 32, tempC: 5, cilindro: 45, regimen: 'Intermitente', combinacion: 'Calefón y Cocina', nivel: 'Bajo' }).nTotal, 2, 0],
+    ['Tabla XXI directa 32 kW (cm²)', 'D.S. 66 Tabla XXI', N.ventilacionMin(32, 'Directa'), 128, 0],
+    ['Estufa 2 kW: volumen mínimo (m³)', 'D.S. 66 f.8', N.volMinEstufa(2), 21.505, 0.01],
+    ['Conducto 17,5 kW útil (mm)', 'D.S. 66 Tabla XXXIII', N.diamConductoFachada(17.5), 115, 0],
+    ['Hermeticidad nueva GLP (kPa)', 'D.S. 66 art. 78.3.5', G.calcularHermeticidad(0.001, 2.75).nueva.p_kPa, 4.125, 0]
   ];
   let ok = 0;
   $('tVer').tBodies[0].innerHTML = casos.map(([n, fu, c, e, tol]) => { const d = Math.abs(c - e) / Math.abs(e) * 100, pasa = d <= tol; ok += pasa; return `<tr><td>${n}</td><td>${fu}</td><td class="n">${f(c, 3)}</td><td class="n">${f(e, 3)}</td><td class="n">${f(d, 2)}</td><td class="${pasa ? 'ok' : 'bad'}">${pasa ? 'OK' : 'REVISAR'}</td></tr>`; }).join('');
   $('verRes').innerHTML = `<b class="${ok === casos.length ? 'ok' : 'bad'}">${ok} / ${casos.length} casos verificados</b>`;
 })();
-
-cargarEjemplo(); notaGas();
+cargarEjemplo(); notaGas(); calcular();
 </script>
 </body>
 </html>

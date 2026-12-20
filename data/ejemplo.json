@@ -4,12 +4,16 @@
   "gas": "LICUADO",
   "accesorios_pct": 0,
   "artefactos": [
-    {"id": "A1", "nombre": "Calefón", "tipo": "Calefón", "kW": 30, "nodo": "3"},
-    {"id": "A2", "nombre": "Estufa", "tipo": "Estufa", "kW": 2, "nodo": "4"}
+    {"id": "A1", "nombre": "Calefón", "tipo": "Calefón", "kW": 30, "nodo": "3", "tipoArt": "B", "evacuacion": "Tiro natural", "recinto": "R1", "kWutil": "", "marca": "", "modelo": ""},
+    {"id": "A2", "nombre": "Estufa", "tipo": "Estufa", "kW": 2, "nodo": "4", "tipoArt": "A", "evacuacion": "Sin conducto", "recinto": "R2", "kWutil": "", "marca": "", "modelo": ""}
   ],
   "tramos": [
     {"id": "T1", "desde": "1", "hasta": "2", "L": 5, "diam": "3/4"},
     {"id": "T2", "desde": "2", "hasta": "3", "L": 3, "diam": "1/2"},
     {"id": "T3", "desde": "2", "hasta": "4", "L": 2, "diam": "1/2"}
+  ],
+  "recintos": [
+    {"id": "R1", "nombre": "Logia", "largo": 2.0, "ancho": 1.5, "alto": 2.4, "ventilacion": "Directa", "sup_cm2": 100, "inf_cm2": 100, "conductoLargo": false},
+    {"id": "R2", "nombre": "Living", "largo": 4.0, "ancho": 3.5, "alto": 2.5, "ventilacion": "Directa", "sup_cm2": 100, "inf_cm2": 100, "conductoLargo": false}
   ]
 }

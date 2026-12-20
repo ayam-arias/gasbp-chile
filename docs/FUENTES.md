@@ -19,6 +19,14 @@
 | Cilindros | N₁ = PIT/Rv; N₂ = Cd·20/(13,96·p); máx; ×2 | D.S. 66 art. 63.3.1 a 63.3.5 |
 | Límite tipo 15 | Máx. 2 cilindros tipo 15 en descarga | D.S. 66 art. 62.5 |
 | Temperatura de cálculo | Por comuna, NCh1079 + 5 °C | D.S. 66 art. 63.3.3; tabla del material del curso |
+| Volumen de recintos | Tipo A: 8 m³ (≤ 16 kW) o Pt − 8; estufas V = Pt/0,093 ≥ 15 m³ | D.S. 66 art. 70.2.1, Tabla XX y f.8 |
+| Ventilación | Directa 100 cm² (≤ 25 kW) o 4·Pt; indirecta 125 cm² o 5·Pt; conducto > 3 m +50 % | D.S. 66 Tabla XXI |
+| Posición de aberturas | GLP: inferior ≤ 15 cm del suelo, superior ≥ 1,80 m | D.S. 66 Tabla XXII |
+| Conducto de evacuación a fachada | 83 a 139 mm según potencia útil; máximo 24,4 kW | D.S. 66 art. 81.4.1 y Tabla XXXIII |
+| Hermeticidad (nueva) | 1,5 × servicio; t = V·214 (15–60 min); caída ≤ 1 kPa | D.S. 66 art. 78.3.5 (f.11) |
+| Hermeticidad (en uso) | A presión de servicio; ≤ 70 Pa en 5 min hasta 30 L (+5 min por cada 30 L) | Protocolo de inspección periódica, Res. Ex. SEC 1250/2009, 6.1.5 |
+| Longitud equivalente | Codo 90° 30 D · codo 45° 14 D · tee directa 20 D · tee 90° 60 D · llave 100 D | Práctica técnica (tabla N°18 de longitudes equivalentes); el D.S. 66 exige considerar accesorios (45.2.9 c.2) sin tabularlos |
+| Formato del informe | Memoria de cálculo, cálculo de cilindros e informe técnico de artefactos | Memoria base del curso y O.C. SEC 496/2008 |
 | Clasificación de instalación | Tipo 3 ≤ 60 kW (Clase 3) | D.S. 191/1995; Manual TC6 SEC |
 | Tuberías multicapa | Nuevos art. 45.4, 45.4.1 y 45.4.2 | D.S. 13/2026 (D.O. 10-08-2026) |
 | Certificación e inspección | Sello verde, inspección periódica | Res. Ex. SEC 1250/2009 |
@@ -30,7 +38,7 @@
 - Res. Ex. SEC 1250/2009 — https://www.bcn.cl/leychile/navegar?idNorma=1004657
 
 ## Cómo verificar
-1. `node tests/verificacion.test.js` reproduce 57 valores publicados (tablas PROCOBRE 1 y 5, ejemplos resueltos, memoria original y Tabla XVIII).
+1. `node tests/verificacion.test.js` reproduce 73 valores publicados (tablas PROCOBRE 1 y 5, ejemplos resueltos, memoria original y Tabla XVIII).
 2. La hoja **VERIFICACIÓN** del Excel hace lo mismo con fórmulas nativas.
 3. La pestaña **Verificación** de la web corre las pruebas en el navegador.
 4. GitHub Actions ejecuta las pruebas en cada cambio (insignia en el README).

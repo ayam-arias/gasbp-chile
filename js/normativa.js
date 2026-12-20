@@ -110,5 +110,37 @@
   // D.S. 66 art. 45.2.9 e.1 — f.2 (P en kW, D en mm, Δp en Pa, PCS en MJ/m³)
   N.F2_COEF = 2.68 * Math.pow(10, -7.5);
 
+  // Longitud equivalente de accesorios, en diámetros (L/D). El D.S. 66 exige considerar los accesorios
+  // (45.2.9 c.2) pero no los tabula: se usan las relaciones L/D de la práctica técnica (tabla N°18, NAG/Gas del Estado),
+  // calculadas con un diámetro provisorio y luego verificadas.
+  N.ACCESORIOS_LD = { codo90: 30, codo45: 14, teeDirecta: 20, tee90: 60, llave: 100 };
+  N.ACCESORIOS_NOMBRE = { codo90: 'Codo 90°', codo45: 'Codo 45°', teeDirecta: 'Tee paso directo', tee90: 'Tee flujo a 90°', llave: 'Llave de paso' };
+
+  // D.S. 66 art. 70.2.1 — volumen de recintos
+  N.ALTURA_MAX_VOLUMEN = 2.4;                 // m
+  N.volMinTipoA = Pt => Pt <= 16 ? 8 : Pt - 8; // Tabla XX (artefactos tipo A, excepto estufas)
+  N.volMinEstufa = Pt => Math.max(15, Pt / 0.093); // f.8, mínimo 15 m³
+
+  // D.S. 66 Tabla XXI — superficie libre mínima de ventilación (cm²) según Pt de artefactos de circuito abierto (A y B)
+  N.ventilacionMin = (Pt, tipo) => tipo === 'Indirecta' ? (Pt <= 25 ? 125 : 5 * Pt) : (Pt <= 25 ? 100 : 4 * Pt);
+  N.VENT_CONDUCTO_LARGO = 1.5; // conducto > 3 m: +50 %
+
+  // D.S. 66 Tabla XXII — posición de las aberturas (resumen)
+  N.TABLA_XXII = {
+    masDenso: 'Gas más denso que el aire (GLP): dos aberturas, cada una de al menos la mitad de la Tabla XXI. Inferior a una altura de hasta 15 cm del suelo; superior a al menos 1,80 m del suelo o hasta 40 cm del techo (o campana/extractor).',
+    menosDenso: 'Gas menos denso que el aire (GN/GC): hasta 16 kW, ventilación directa con extremo inferior a ≥ 1,80 m del suelo o ≤ 40 cm del techo. Sobre 16 kW, dos aberturas de al menos la mitad cada una: inferior hasta 50 cm del suelo y superior a ≥ 1,80 m.'
+  };
+
+  // D.S. 66 Tabla XXXIII — diámetro interior mínimo de conductos con descarga directa en fachada (art. 81.4.1)
+  N.TABLA_XXXIII = [[9.5, 83], [11.5, 90], [17.5, 115], [24.0, 125], [24.4, 139]];
+  N.diamConductoFachada = W => { const f = N.TABLA_XXXIII.find(([w]) => W <= w); return f ? f[1] : null; };
+
+  // Hermeticidad
+  N.HERMETICIDAD = {
+    nueva: { factor: 1.5, kTiempo: 214, tMin: 15, tMax: 60, caidaMax_kPa: 1, fuente: 'D.S. 66 art. 78.3.5 (f.11)' },
+    enUso: { caidaMax_Pa: 70, t_min: 5, vol_L: 30, fuente: 'Protocolo de inspección periódica, Res. Ex. SEC 1250/2009, 6.1.5' },
+    curso: { factor: 3, nota: 'Criterio práctico del Módulo 4 del curso (3 veces la presión de servicio, sin caída). Es más exigente que el reglamento.' }
+  };
+
   if (typeof module !== 'undefined' && module.exports) module.exports = N; else root.NORMATIVA = N;
 })(this);

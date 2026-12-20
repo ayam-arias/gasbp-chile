@@ -13,7 +13,10 @@ Herramienta **abierta y verificable** para dimensionar instalaciones interiores 
 - **Diámetro sugerido.** Propone el menor diámetro comercial que cumple la pérdida unitaria de diseño.
 - **Ajustes de diseño.** Incluye % por accesorios, desnivel (12·(1−d)·h), caudal, velocidad y presión final.
 - **Cilindros de GLP (art. 63).** Toma la razón de vaporización de la Tabla XVIII y el consumo de la Tabla XVII según la comuna, la superficie y el régimen. Elige el mayor de ambos y lo duplica.
-- **Informe imprimible.** Incluye una huella de verificación y permite exportar CSV y JSON.
+- **Longitud equivalente de accesorios.** Codos, tees y llaves por tramo, con un diámetro provisorio y uno definitivo.
+- **Recintos y ventilación (O.C. 496).** Volumen mínimo (Tabla XX y f.8), ventilación (Tablas XXI y XXII) y diámetro del conducto de evacuación (Tabla XXXIII).
+- **Prueba de hermeticidad.** Instalación nueva (art. 78.3.5) e instalación en uso (protocolo de la Res. 1250).
+- **Informe en el formato de la memoria original.** Tres hojas: memoria de cálculo, cálculo de cilindros e informe técnico O.C. 496/08, con el bloque de firma. Se imprime a PDF y se descarga en Excel desde la web.
 
 ## Contenido
 | Ruta | Descripción |
@@ -21,7 +24,8 @@ Herramienta **abierta y verificable** para dimensionar instalaciones interiores 
 | `index.html` | Calculadora web (GitHub Pages), sin dependencias |
 | `js/normativa.js` | Tablas y constantes normativas con su fuente |
 | `js/gascalc.js` | Motor de cálculo (navegador y Node) |
-| `tests/verificacion.test.js` | 57 pruebas contra valores publicados |
+| `js/informe.js` | Informe en el formato de la memoria (HTML, PDF y XLSX con ExcelJS) |
+| `tests/verificacion.test.js` | 73 pruebas contra valores publicados |
 | `excel/Memoria_Calculo_Gas_BP.xlsx` | Planilla "inteligente" para uso local (fórmulas nativas, sin macros) |
 | `excel/build_excel.py` | Script que genera la planilla |
 | `data/ejemplo.json` | Proyecto de ejemplo (memoria original) |
@@ -30,7 +34,7 @@ Herramienta **abierta y verificable** para dimensionar instalaciones interiores 
 
 ## Verificar usted mismo
 ```bash
-node tests/verificacion.test.js        # 57 / 57 OK
+node tests/verificacion.test.js        # 73 / 73 OK
 python excel/build_excel.py            # regenera la planilla
 ```
 La planilla y la web usan las mismas fórmulas. En los escenarios de prueba ambas dan valores idénticos hasta el cuarto decimal.

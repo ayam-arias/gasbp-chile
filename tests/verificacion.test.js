@@ -50,5 +50,31 @@ check('Total cilindros (×2, art. 63.3.5)', c.nTotal, 2, 0);
 console.log('\n7) Ejemplo PROCOBRE problema 3 (Hotel, Puente Alto, 0 °C, continuo): 66 Mcal/h / 24 Mcal/h = 2,75 → 3');
 check('N vaporización', Math.ceil(66 / 24), 3, 0);
 
+console.log('\n8) Longitud equivalente de accesorios (L/D: codo 90° = 30 D, tee 90° = 60 D, llave = 100 D)');
+const pa = JSON.parse(JSON.stringify(require('../data/ejemplo.json')));
+pa.tramos[0].codo90 = 2; pa.tramos[0].llave = 1; pa.tramos[1].tee90 = 1;
+const ra = G.calcularRed(pa);
+check('T1: Lacc 2 codos + 1 llave en 3/4"', ra.tramos[0].Lacc, (2 * 30 + 100) * 1.994 / 100, 1e-9);
+check('T1: Δp con L equivalente', ra.tramos[0].dp, G.dpPole(5 + 3.1904, 27.52, G.tubo('3/4'), 0.0017621), 1e-9);
+check('T2: Lacc 1 tee 90° en 1/2"', ra.tramos[1].Lacc, 60 * 1.384 / 100, 1e-9);
+
+console.log('\n9) Recintos y ventilación (D.S. 66 Tablas XX, XXI, f.8 y XXXIII)');
+check('Tabla XX: tipo A 12 kW → 8 m³', N.volMinTipoA(12), 8, 0);
+check('Tabla XX: tipo A 20 kW → 12 m³', N.volMinTipoA(20), 12, 0);
+check('f.8: estufa 2 kW → mínimo 15 m³ ó Pt/0,093', N.volMinEstufa(2), 2 / 0.093, 1e-9);
+check('f.8: estufa 1 kW → 15 m³ (mínimo)', N.volMinEstufa(1), 15, 0);
+check('Tabla XXI directa 20 kW → 100 cm²', N.ventilacionMin(20, 'Directa'), 100, 0);
+check('Tabla XXI directa 32 kW → 128 cm²', N.ventilacionMin(32, 'Directa'), 128, 0);
+check('Tabla XXI indirecta 32 kW → 160 cm²', N.ventilacionMin(32, 'Indirecta'), 160, 0);
+check('Tabla XXXIII 17,5 kW → 115 mm', N.diamConductoFachada(17.5), 115, 0);
+check('Tabla XXXIII 24,2 kW → 139 mm', N.diamConductoFachada(24.2), 139, 0);
+
+console.log('\n10) Hermeticidad (D.S. 66 art. 78.3.5 y protocolo Res. Ex. 1250)');
+const h = G.calcularHermeticidad(0.0005, 2.75);
+check('Instalación nueva: presión 1,5 × 2,75 kPa', h.nueva.p_kPa, 4.125, 1e-9);
+check('Instalación nueva: tiempo mínimo 15 min', h.nueva.t_min, 15, 0);
+check('Tiempo f.11 con 0,2 m³ → 42,8 min', G.calcularHermeticidad(0.2, 2.75).nueva.t_min, 42.8, 1e-9);
+check('En uso: 45 L → 10 min', G.calcularHermeticidad(0.045, 2.75).enUso.t_min, 10, 0);
+
 console.log(`\nResultado: ${ok} correctas, ${fail} fallidas`);
 process.exit(fail ? 1 : 0);
