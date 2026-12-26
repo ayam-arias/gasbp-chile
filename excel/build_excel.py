@@ -49,11 +49,11 @@ ej = json.load(open(os.path.join(ROOT, 'data', 'ejemplo.json'), encoding='utf-8'
 # ---------- estilos ----------
 F = 'Arial'
 fN = Font(name=F, size=10); fB = Font(name=F, size=10, bold=True)
-fT = Font(name=F, size=14, bold=True, color='FFFFFF'); fH = Font(name=F, size=10, bold=True, color='FFFFFF')
+fT = Font(name=F, size=14, bold=True, color='FFFFFF'); fH = Font(name=F, size=10, bold=True, color='1B2A4A')
 fIn = Font(name=F, size=10, color='0000FF'); fLink = Font(name=F, size=10, color='008000')
 fSmall = Font(name=F, size=8, italic=True, color='555555')
-fillT = PatternFill('solid', fgColor='0A2E3D'); fillH = PatternFill('solid', fgColor='00A6C8')
-fillIn = PatternFill('solid', fgColor='FFF2CC'); fillOut = PatternFill('solid', fgColor='E3F6FA')
+fillT = PatternFill('solid', fgColor='1B2A4A'); fillH = PatternFill('solid', fgColor='21A9D8')
+fillIn = PatternFill('solid', fgColor='FFF2CC'); fillOut = PatternFill('solid', fgColor='E7F5FB')
 fillGrey = PatternFill('solid', fgColor='F2F2F2')
 thin = Side(style='thin', color='999999'); BOX = Border(left=thin, right=thin, top=thin, bottom=thin)
 CEN = Alignment(horizontal='center', vertical='center', wrap_text=True)
@@ -379,7 +379,7 @@ head(C, 3, 1, ['Concepto', 'Valor', 'Referencia'])
 for i, (l, f_, fmt, ref) in enumerate(rows):
     r = 4 + i
     C.cell(r, 1, l).font = fN; out(C.cell(r, 2), f_, fmt, bold=(r == 18)); C.cell(r, 3, ref).font = fSmall; C.cell(r, 1).border = BOX
-C['B18'].fill = PatternFill('solid', fgColor='FEF0DC')
+C['B18'].fill = PatternFill('solid', fgColor='FCEBDD')
 
 # ======================= HERMETICIDAD =======================
 Hm = wb.create_sheet('HERMETICIDAD', 5)
@@ -406,18 +406,18 @@ Hm['A17'] = '=TEXT(3,"0")&" × presión de servicio = "&FIXED(3*' + P_KPA + ',2,
 Hm['A17'].font = fSmall
 
 # ======================= INFORME: estilo GeoIAN =======================
-PALX = dict(osc='0A2E3D', cian='00A6C8', cian2='E3F6FA', nar='F7931E', nar2='FEF0DC', gris='5C677D', borde='9FB3BD')
+PALX = dict(osc='1B2A4A', cian='21A9D8', cian2='E7F5FB', nar='E8772A', nar2='FCEBDD', gris='5A6478', borde='9FB3BD')
 bdx = Side(style='thin', color=PALX['borde']); BX = Border(left=bdx, right=bdx, top=bdx, bottom=bdx)
 SX = {
     'title': dict(font=Font(name=F, size=13, bold=True, color='FFFFFF'), fill=PatternFill('solid', fgColor=PALX['osc']), alignment=Alignment(horizontal='center', vertical='center')),
-    'band': dict(font=Font(name=F, size=9, bold=True, color='FFFFFF'), fill=PatternFill('solid', fgColor=PALX['cian']), alignment=Alignment(horizontal='center')),
+    'band': dict(font=Font(name=F, size=9, bold=True, color=PALX['osc']), fill=PatternFill('solid', fgColor=PALX['cian']), alignment=Alignment(horizontal='center')),
     'sub': dict(font=Font(name=F, size=10, bold=True, color=PALX['osc'])),
     'lbl': dict(font=Font(name=F, size=9, bold=True, color=PALX['osc']), fill=PatternFill('solid', fgColor=PALX['cian2']), border=BX),
     'lblh': dict(font=Font(name=F, size=9, bold=True, color='FFFFFF'), fill=PatternFill('solid', fgColor=PALX['osc']), border=BX),
     'val': dict(font=Font(name=F, size=9), border=BX), 'valc': dict(font=Font(name=F, size=9), border=BX, alignment=Alignment(horizontal='center')),
     'num': dict(font=Font(name=F, size=9), border=BX, alignment=Alignment(horizontal='right')),
     'numb': dict(font=Font(name=F, size=9, bold=True), border=BX, alignment=Alignment(horizontal='right')),
-    'hdr': dict(font=Font(name=F, size=9, bold=True, color='FFFFFF'), fill=PatternFill('solid', fgColor=PALX['cian']), border=BX, alignment=Alignment(horizontal='center', vertical='center', wrap_text=True)),
+    'hdr': dict(font=Font(name=F, size=9, bold=True, color=PALX['osc']), fill=PatternFill('solid', fgColor=PALX['cian']), border=BX, alignment=Alignment(horizontal='center', vertical='center', wrap_text=True)),
     'hdr2': dict(font=Font(name=F, size=9, bold=True), fill=PatternFill('solid', fgColor=PALX['cian2']), border=BX, alignment=Alignment(horizontal='center')),
     'tot': dict(font=Font(name=F, size=9, bold=True, color='FFFFFF'), fill=PatternFill('solid', fgColor=PALX['osc']), border=BX),
     'totn': dict(font=Font(name=F, size=9, bold=True), fill=PatternFill('solid', fgColor=PALX['nar2']), border=BX, alignment=Alignment(horizontal='right')),
@@ -657,9 +657,9 @@ nr = f'=COUNTIF(TRAMOS!C{T0}:C{T0+NT-1},"<>")'
 bc = BarChart(); bc.type = 'col'; bc.title = 'Pérdida acumulada por tramo vs. admisible'; bc.y_axis.title = 'Pa'; bc.x_axis.title = 'Tramo'
 bc.add_data(Reference(GR, min_col=2, min_row=4, max_row=4 + 12), titles_from_data=True)
 bc.set_categories(Reference(GR, min_col=1, min_row=5, max_row=4 + 12))
-bc.series[0].graphicalProperties.solidFill = '00A6C8'
+bc.series[0].graphicalProperties.solidFill = '21A9D8'
 lc = LineChart(); lc.add_data(Reference(GR, min_col=3, min_row=4, max_row=4 + 12), titles_from_data=True)
-lc.series[0].graphicalProperties.line.solidFill = 'F7931E'; lc.series[0].graphicalProperties.line.width = 28000
+lc.series[0].graphicalProperties.line.solidFill = 'E8772A'; lc.series[0].graphicalProperties.line.width = 28000
 bc += lc
 for ch in (bc,):
     ch.height = 9; ch.width = 18; ch.roundedCorners = False; ch.legend.position = 'b'; ch.legend.overlay = False
@@ -667,7 +667,7 @@ for ch in (bc,):
 GR.add_chart(bc, 'F4')
 vc = BarChart(); vc.type = 'col'; vc.title = 'Velocidad por tramo (m/s)'; vc.y_axis.title = 'm/s'
 vc.add_data(Reference(GR, min_col=4, min_row=4, max_row=4 + 12), titles_from_data=True); vc.set_categories(Reference(GR, min_col=1, min_row=5, max_row=4 + 12))
-vc.series[0].graphicalProperties.solidFill = '0A2E3D'; vc.height = 7; vc.width = 18; vc.roundedCorners = False; vc.legend = None; vc.x_axis.delete = False; vc.y_axis.delete = False
+vc.series[0].graphicalProperties.solidFill = '1B2A4A'; vc.height = 7; vc.width = 18; vc.roundedCorners = False; vc.legend = None; vc.x_axis.delete = False; vc.y_axis.delete = False
 GR.add_chart(vc, 'F23')
 GR.page_setup.orientation = 'landscape'; GR.sheet_properties.pageSetUpPr.fitToPage = True; GR.page_setup.fitToWidth = 1; GR.page_setup.fitToHeight = 1
 GR['A36'] = 'Los gráficos muestran los primeros 12 tramos de la hoja TRAMOS.'; GR['A36'].font = fSmall
@@ -684,7 +684,7 @@ for e in EJ:
     for lab, val in [('Enunciado', e['enunciado'])] + [(f'Paso {i+1}', x) for i, x in enumerate(e['pasos'])] + [('Respuesta', e['respuesta']), ('Ojo', e['ojo'])]:
         EX.cell(r, 2, lab).font = fB
         cc = EX.cell(r, 3, val); cc.alignment = WRAP; cc.font = fB if lab == 'Respuesta' else fN
-        if lab == 'Respuesta': cc.fill = PatternFill('solid', fgColor='FEF0DC')
+        if lab == 'Respuesta': cc.fill = PatternFill('solid', fgColor='FCEBDD')
         if lab == 'Ojo': cc.fill = PatternFill('solid', fgColor='FDECEA')
         EX.row_dimensions[r].height = max(15, 15 * (len(val) // 120 + 1)); r += 1
     r += 1
