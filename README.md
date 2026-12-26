@@ -58,3 +58,9 @@ D.S. 66/2007 (mod. D.S. 20/2008 y D.S. 13/2026) · D.S. 67 · D.S. 191/1995 · R
 > Herramienta de apoyo para estudio y diseño. El proyecto debe ser firmado por un instalador autorizado SEC y la instalación certificada por una entidad autorizada.
 
 Autor: Ian Arias Carrasco · **GeoIAN** · Licencia MIT
+
+## Cómo citar
+
+Arias-Carrasco, I. (2026). *GasBP Chile: memoria de cálculo de gas en baja presión* [Software]. GitHub. https://github.com/ayam-arias/gasbp-chile
+
+GitHub también entrega la cita en APA y BibTeX con el botón "Cite this repository".

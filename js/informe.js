@@ -7,7 +7,7 @@
 (function (root) {
   const N = (typeof require !== 'undefined') ? require('./normativa.js') : root.NORMATIVA;
   const COLS = 12;
-  const PAL = { oscuro: '0A2E3D', cian: '00A6C8', cianClaro: 'E3F6FA', naranja: 'F7931E', naranjaClaro: 'FEF0DC', gris: '5C677D', borde: '9FB3BD', ok: '1B7F3B', bad: 'C0392B' };
+  const PAL = { oscuro: '1B2A4A', cian: '21A9D8', cianClaro: 'E3F6FA', naranja: 'F7931E', naranjaClaro: 'FEF0DC', gris: '5C677D', borde: '9FB3BD', ok: '1B7F3B', bad: 'C0392B' };
 
   // ---------- utilidades del modelo ----------
   const c = (v, s = 'val', span = 1, fmt) => ({ v, s, span, fmt });
@@ -195,13 +195,13 @@
     // trama isométrica
     for (let i = -20; i <= 40; i++) { const x = i * 40; s += `<line x1="${x}" y1="0" x2="${x + H * 1.732}" y2="${H}" stroke="#EEF5F8"/><line x1="${x}" y1="0" x2="${x - H * 1.732}" y2="${H}" stroke="#EEF5F8"/>`; }
     segs.forEach(({ t, a, b }) => { const [x1, y1] = P(a), [x2, y2] = P(b); const r = red.tramos.find(z => z.id === t.id) || {};
-      s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${r.cumple === false ? '#C0392B' : '#00A6C8'}" stroke-width="${3 + (r.d_cm || 1)}" stroke-linecap="round"/>`;
+      s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${r.cumple === false ? '#C0392B' : '#21A9D8'}" stroke-width="${3 + (r.d_cm || 1)}" stroke-linecap="round"/>`;
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / len * 16, ny = (x2 - x1) / len * 16;
       const lx = mx + (ny > 0 ? -nx : nx), ly = my + (ny > 0 ? -ny : ny);
-      s += `<text x="${lx}" y="${ly - 4}" text-anchor="middle" font-size="12" fill="#0A2E3D" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${t.id} · ${r.diam || ''}"</text><text x="${lx}" y="${ly + 10}" text-anchor="middle" font-size="11" fill="#5C677D" stroke="#fff" stroke-width="4" paint-order="stroke">${String(t.L).replace('.', ',')} m</text>`; });
-    Object.entries(pos).forEach(([n, q]) => { const [x, y] = P(q); s += `<circle cx="${x}" cy="${y}" r="10" fill="${n === red.raiz ? '#F7931E' : '#0A2E3D'}"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" fill="#fff">${n}</text>`;
-      const a = (p.artefactos || []).filter(z => String(z.nodo) === String(n)); if (a.length) s += `<text x="${x + 14}" y="${y + 22}" font-size="12" fill="#0A2E3D" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${a.map(z => z.nombre + ' ' + z.kW + ' kW').join(', ')}</text>`; });
-    s += `<g transform="translate(40,${H - 30})"><line x1="0" y1="0" x2="26" y2="15" stroke="#5C677D"/><text x="30" y="20" font-size="10" fill="#5C677D">E</text><line x1="0" y1="0" x2="26" y2="-15" stroke="#5C677D"/><text x="30" y="-14" font-size="10" fill="#5C677D">N</text><line x1="0" y1="0" x2="0" y2="-28" stroke="#5C677D"/><text x="4" y="-30" font-size="10" fill="#5C677D">Arriba</text></g>`;
+      s += `<text x="${lx}" y="${ly - 4}" text-anchor="middle" font-size="12" fill="#1B2A4A" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${t.id} · ${r.diam || ''}"</text><text x="${lx}" y="${ly + 10}" text-anchor="middle" font-size="11" fill="#5A6478" stroke="#fff" stroke-width="4" paint-order="stroke">${String(t.L).replace('.', ',')} m</text>`; });
+    Object.entries(pos).forEach(([n, q]) => { const [x, y] = P(q); s += `<circle cx="${x}" cy="${y}" r="10" fill="${n === red.raiz ? '#E8772A' : '#1B2A4A'}"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" fill="#fff">${n}</text>`;
+      const a = (p.artefactos || []).filter(z => String(z.nodo) === String(n)); if (a.length) s += `<text x="${x + 14}" y="${y + 22}" font-size="12" fill="#1B2A4A" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">${a.map(z => z.nombre + ' ' + z.kW + ' kW').join(', ')}</text>`; });
+    s += `<g transform="translate(40,${H - 30})"><line x1="0" y1="0" x2="26" y2="15" stroke="#5A6478"/><text x="30" y="20" font-size="10" fill="#5A6478">E</text><line x1="0" y1="0" x2="26" y2="-15" stroke="#5A6478"/><text x="30" y="-14" font-size="10" fill="#5A6478">N</text><line x1="0" y1="0" x2="0" y2="-28" stroke="#5A6478"/><text x="4" y="-30" font-size="10" fill="#5A6478">Arriba</text></g>`;
     return s + '</svg>';
   }
   function hojaIso(p, red) {
@@ -216,25 +216,25 @@
 
   // ---------- render HTML ----------
   const CSS = `
-  .gi-hoja{background:#fff;width:100%;max-width:980px;margin:0 auto 24px;padding:18px 22px;border:1px solid #d6e2e8;font-family:Arial,Helvetica,sans-serif;color:#0A2E3D;page-break-after:always}
+  .gi-hoja{background:#fff;width:100%;max-width:980px;margin:0 auto 24px;padding:18px 22px;border:1px solid #DCE3EA;font-family:Arial,Helvetica,sans-serif;color:#1B2A4A;page-break-after:always}
   .gi-hoja table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11px}
   .gi-hoja td{padding:3px 4px;vertical-align:middle;overflow-wrap:anywhere}
-  .gi-title{background:#0A2E3D;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:8px!important}
-  .gi-band{background:#00A6C8;color:#fff;font-weight:700;text-align:center}
-  .gi-sub{font-weight:700;color:#0A2E3D;padding-top:8px!important}
-  .gi-lbl{border:1px solid #9FB3BD;background:#E3F6FA;font-weight:600}
-  .gi-lblh{border:1px solid #9FB3BD;background:#0A2E3D;color:#fff;font-weight:600}
+  .gi-title{background:#1B2A4A;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:8px!important}
+  .gi-band{background:#21A9D8;color:#1B2A4A;font-weight:700;text-align:center}
+  .gi-sub{font-weight:700;color:#1B2A4A;padding-top:8px!important}
+  .gi-lbl{border:1px solid #9FB3BD;background:#E7F5FB;font-weight:600}
+  .gi-lblh{border:1px solid #9FB3BD;background:#1B2A4A;color:#fff;font-weight:600}
   .gi-val,.gi-valc,.gi-num,.gi-numb{border:1px solid #9FB3BD}
-  .gi-valc{text-align:center}.gi-num,.gi-numb{text-align:right;font-variant-numeric:tabular-nums}.gi-numb{font-weight:700;color:#0A2E3D}
-  .gi-hdr{background:#00A6C8;color:#fff;font-weight:700;text-align:center;border:1px solid #00A6C8}
-  .gi-hdr2{background:#E3F6FA;font-weight:700;text-align:center;border:1px solid #9FB3BD}
-  .gi-hl{background:#F7931E;color:#fff;font-weight:700;text-align:center;border:1px solid #F7931E}
-  .gi-tot{border:1px solid #0A2E3D;background:#0A2E3D;color:#fff;font-weight:700}
-  .gi-totn{border:1px solid #0A2E3D;background:#FEF0DC;font-weight:700;text-align:right}
+  .gi-valc{text-align:center}.gi-num,.gi-numb{text-align:right;font-variant-numeric:tabular-nums}.gi-numb{font-weight:700;color:#1B2A4A}
+  .gi-hdr{background:#21A9D8;color:#1B2A4A;font-weight:700;text-align:center;border:1px solid #21A9D8}
+  .gi-hdr2{background:#E7F5FB;font-weight:700;text-align:center;border:1px solid #9FB3BD}
+  .gi-hl{background:#E8772A;color:#1B2A4A;font-weight:700;text-align:center;border:1px solid #E8772A}
+  .gi-tot{border:1px solid #1B2A4A;background:#1B2A4A;color:#fff;font-weight:700}
+  .gi-totn{border:1px solid #1B2A4A;background:#FCEBDD;font-weight:700;text-align:right}
   .gi-ok{color:#1B7F3B;font-weight:700;text-align:center;border:1px solid #9FB3BD}.gi-bad{color:#C0392B;font-weight:700;text-align:center;border:1px solid #9FB3BD}
-  .gi-txt{}.gi-small{font-size:10px;color:#5C677D}.gi-b{font-weight:700}.gi-unit{text-align:left;color:#5C677D}.gi-badt{color:#C0392B;font-weight:700}
-  .gi-signline{border-bottom:1.5px solid #0A2E3D;height:34px}
-  .gi-signc{text-align:center;background:#FEF0DC;font-weight:600}
+  .gi-txt{}.gi-small{font-size:10px;color:#5A6478}.gi-b{font-weight:700}.gi-unit{text-align:left;color:#5A6478}.gi-badt{color:#C0392B;font-weight:700}
+  .gi-signline{border-bottom:1.5px solid #1B2A4A;height:34px}
+  .gi-signc{text-align:center;background:#FCEBDD;font-weight:600}
   @media print{.gi-hoja{border:0;max-width:none;padding:0}}`;
   function fmtNum(v, fmt) {
     if (typeof v !== 'number' || !fmt) return v;
@@ -245,7 +245,7 @@
     const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const tab = rows => `<table><colgroup>${'<col>'.repeat(COLS)}</colgroup>${rows.map(r =>
       `<tr>${r.map(x => x.s === 'none' ? `<td colspan="${x.span}"></td>` : `<td colspan="${x.span}" class="gi-${x.s}">${esc(fmtNum(x.v, x.fmt))}</td>`).join('')}</tr>`).join('')}</table>`;
-    return `<style>${CSS}</style>` + hojas.map(h => `<div class="gi-hoja">${tab(h.rows)}${h.svg ? `<div style="margin:8px 0;border:1px solid #d6e2e8">${h.svg}</div>` + tab(h.fin) : ''}</div>`).join('');
+    return `<style>${CSS}</style>` + hojas.map(h => `<div class="gi-hoja">${tab(h.rows)}${h.svg ? `<div style="margin:8px 0;border:1px solid #DCE3EA">${h.svg}</div>` + tab(h.fin) : ''}</div>`).join('');
   }
 
   // ---------- XLSX (ExcelJS) ----------

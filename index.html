@@ -6,18 +6,18 @@
 <title>GasBP Chile · GeoIAN · Memoria de cálculo de gas en baja presión (D.S. 66)</title>
 <meta name="description" content="Calculadora abierta y verificable de redes de gas en baja presión, cilindros de GLP, recintos y ventilación (D.S. 66, SEC Chile), con informe en el formato de la memoria de cálculo.">
 <style>
-:root{--osc:#0A2E3D;--cian:#00A6C8;--cian2:#E3F6FA;--nar:#F7931E;--nar2:#FEF0DC;--gris:#5C677D;--line:#d6e2e8;--bg:#f4f8fa;--ok:#1B7F3B;--bad:#C0392B}
+:root{--osc:#1B2A4A;--cian:#21A9D8;--cian2:#E7F5FB;--nar:#E8772A;--nar2:#FCEBDD;--gris:#5A6478;--line:#DCE3EA;--bg:#EEF1F4;--ok:#1B7F3B;--bad:#C0392B}
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--osc);background:var(--bg);font-size:14px;line-height:1.45}
 header{background:var(--osc);color:#fff;padding:18px 28px;display:flex;gap:18px;align-items:center}
 header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.85;max-width:880px;font-size:13px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.5px}.logo b{color:var(--nar)}
-nav{display:flex;gap:2px;padding:0 20px;background:#0d3a4d;flex-wrap:wrap;position:sticky;top:0;z-index:5}
-nav button{background:none;border:0;color:#bfe6ef;padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
+nav{display:flex;gap:2px;padding:0 20px;background:#24365E;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav button{background:none;border:0;color:#C9D6EA;padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
 nav button.on{color:#fff;border-color:var(--nar);font-weight:600}
 main{max-width:1320px;margin:0 auto;padding:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
 .card h2{margin:0 0 12px;font-size:16px;color:var(--osc);display:flex;align-items:center;gap:8px}
-.card h2 .n{background:var(--cian);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.card h2 .n{background:var(--cian);color:var(--osc);border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 label{display:block;font-size:12px;color:var(--gris);margin-bottom:3px}
 input,select,textarea{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fffdf8;font-size:14px;color:#0b4f8a;font-family:inherit}
@@ -27,8 +27,8 @@ table.t{border-collapse:collapse;width:100%;font-size:13px}
 .t td{padding:4px 5px;border-bottom:1px solid var(--line)}.t td input,.t td select{padding:5px}
 .t td.n{text-align:right;font-variant-numeric:tabular-nums}
 input.xs{width:54px}input.s{width:78px}
-.btn{background:var(--cian);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0;font-weight:600}
-.btn.nar{background:var(--nar)}.btn.sec{background:#fff;color:var(--cian);border:1px solid var(--cian)}.btn.x{background:none;color:var(--bad);padding:2px 8px;font-size:16px}
+.btn{background:var(--cian);color:var(--osc);border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0;font-weight:600}
+.btn.nar{background:var(--nar)}.btn.sec{background:#fff;color:var(--osc);border:1px solid var(--cian)}.btn.x{background:none;color:var(--bad);padding:2px 8px;font-size:16px}
 .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfeff}.kpi .v{font-size:22px;font-weight:700}.kpi .l{font-size:12px;color:var(--gris)}
@@ -47,7 +47,7 @@ svg text{font-family:Arial;font-size:12px}
 </head>
 <body>
 <header>
-  <div class="logo"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2C10 2 3 9.5 3 19c0 12 17 27 17 27s17-15 17-27C37 9.5 30 2 20 2z" fill="none" stroke="#00A6C8" stroke-width="2.5"/><ellipse cx="20" cy="19" rx="10" ry="8" fill="none" stroke="#00A6C8" stroke-width="1.6"/><ellipse cx="20" cy="19" rx="5.5" ry="4.2" fill="none" stroke="#00A6C8" stroke-width="1.4"/><circle cx="20" cy="19" r="1.8" fill="#F7931E"/></svg><span>GEO<b>IA</b>N</span></div>
+  <div class="logo"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2C10 2 3 9.5 3 19c0 12 17 27 17 27s17-15 17-27C37 9.5 30 2 20 2z" fill="none" stroke="#21A9D8" stroke-width="2.5"/><ellipse cx="20" cy="19" rx="10" ry="8" fill="none" stroke="#21A9D8" stroke-width="1.6"/><ellipse cx="20" cy="19" rx="5.5" ry="4.2" fill="none" stroke="#21A9D8" stroke-width="1.4"/><circle cx="20" cy="19" r="1.8" fill="#E8772A"/></svg><span>GEO<b>IA</b>N</span></div>
   <div><h1>GasBP Chile · Memoria de cálculo de gas en baja presión</h1>
   <p>Red de tuberías, cilindros de GLP, recintos, ventilación y hermeticidad según D.S. N°66/2007 (SEC). El informe sale en el formato de la memoria de cálculo: hoja de cálculo, cilindros e informe O.C. 496/08.</p></div>
 </header>
@@ -276,11 +276,11 @@ function diagrama(red) {
   const W = 170, H = 60, mx = Math.max(...Object.values(pos).map(p => p[0])), my = Math.max(1, y);
   const P = n => [40 + pos[n][0] * W, 30 + pos[n][1] * H];
   let s = `<svg viewBox="0 0 ${80 + mx * W + 140} ${my * H + 30}" width="100%" style="max-height:${my * H + 60}px">`;
-  red.tramos.forEach(t => { const [x1, y1] = P(t.desde), [x2, y2] = P(t.hasta); const c = t.cumple ? '#00A6C8' : '#C0392B';
+  red.tramos.forEach(t => { const [x1, y1] = P(t.desde), [x2, y2] = P(t.hasta); const c = t.cumple ? '#21A9D8' : '#C0392B';
     s += `<path d="M${x1} ${y1} H${x1 + (x2 - x1) / 2} V${y2} H${x2}" fill="none" stroke="${c}" stroke-width="${2 + t.d_cm}"/>`;
-    s += `<text x="${x1 + (x2 - x1) / 2 + 6}" y="${y2 - 10}" fill="#0A2E3D" font-size="11">${t.id} · ${t.diam}" · ${f(t.L, 1)} m</text>`; });
-  Object.keys(pos).forEach(n => { const [x, yy] = P(n); s += `<circle cx="${x}" cy="${yy}" r="9" fill="${n === red.raiz ? '#F7931E' : '#0A2E3D'}"/><text x="${x}" y="${yy + 4}" fill="#fff" text-anchor="middle" font-size="10">${n}</text>`; });
-  Object.keys(pos).forEach(n => { const a = ultimo.p.artefactos.filter(a => a.nodo === n); if (a.length) { const [x, yy] = P(n); s += `<text x="${x + 14}" y="${yy + 18}" fill="#5C677D">${a.map(a => a.nombre + ' ' + a.kW + ' kW').join(', ')}</text>`; } });
+    s += `<text x="${x1 + (x2 - x1) / 2 + 6}" y="${y2 - 10}" fill="#1B2A4A" font-size="11">${t.id} · ${t.diam}" · ${f(t.L, 1)} m</text>`; });
+  Object.keys(pos).forEach(n => { const [x, yy] = P(n); s += `<circle cx="${x}" cy="${yy}" r="9" fill="${n === red.raiz ? '#E8772A' : '#1B2A4A'}"/><text x="${x}" y="${yy + 4}" fill="#fff" text-anchor="middle" font-size="10">${n}</text>`; });
+  Object.keys(pos).forEach(n => { const a = ultimo.p.artefactos.filter(a => a.nodo === n); if (a.length) { const [x, yy] = P(n); s += `<text x="${x + 14}" y="${yy + 18}" fill="#5A6478">${a.map(a => a.nombre + ' ' + a.kW + ' kW').join(', ')}</text>`; } });
   return s + '</svg>';
 }
 
@@ -296,7 +296,7 @@ function pintar() {
       <div class="kpi"><div class="l">Δp máxima / admisible</div><div class="v">${f(red.dpMaxRed)} / ${g.dpMax_Pa} Pa</div><div class="l">${f(100 * red.dpMaxRed / g.dpMax_Pa, 0)} % utilizado</div></div>
       <div class="kpi"><div class="l">Ruta crítica (equivalente)</div><div class="v">${f(red.Lcrit, 1)} m</div><div class="l">J = ${f(red.jDiseno)} Pa/m</div></div>
       <div class="kpi"><div class="l">Temperatura de cálculo</div><div class="v">${T} °C</div><div class="l">${ultimo.p.comuna}</div></div>
-      ${cil ? `<div class="kpi"><div class="l">Cilindros tipo ${cil.cilindro}</div><div class="v" style="color:#F7931E">${cil.nTotal}</div><div class="l">${cil.nSeleccion} en uso + ${cil.nSeleccion} reposición</div></div>` : ''}
+      ${cil ? `<div class="kpi"><div class="l">Cilindros tipo ${cil.cilindro}</div><div class="v" style="color:#E8772A">${cil.nTotal}</div><div class="l">${cil.nSeleccion} en uso + ${cil.nSeleccion} reposición</div></div>` : ''}
     </div>
     <div class="verdict ${red.cumple ? 'ok' : 'bad'}">${red.cumple ? '✔ La red cumple la pérdida de presión admisible (D.S. 66 Tabla VIII).' : '✖ La red NO cumple: aumente el diámetro de los tramos marcados (vea el diámetro sugerido).'}</div>
     <p class="note">${red.tipoInstalacion}. Gas: ${g.nombre} · ${g.presion_kPa} kPa · PCS ${g.pcs_Mcal} Mcal/m³ · d ${g.d}.</p>
@@ -316,7 +316,7 @@ function pintar() {
     <tr><td>N₁ = PIT / Rv = ${f(red.potTotal_kW)} / ${cil.Rv}</td><td class="n">${f(cil.nVapExacto, 3)} → <b>${cil.nVap}</b></td></tr>
     <tr><td>b) Cd (Tabla XVII · ${ultimo.p.combinacion} · ${cil.nivelUsado} · ${cil.tempTablaXVII} °C)</td><td class="n">${f(cil.Cd, 1)} kW/día</td></tr>
     <tr><td>N₂ = Cd × 20 / (13,96 × ${cil.kg})</td><td class="n">${f(cil.nConExacto, 3)} → <b>${cil.nCon}</b></td></tr>
-    <tr><td><b>Total = 2 × máx(N₁, N₂)</b></td><td class="n"><b style="font-size:18px;color:#F7931E">${cil.nTotal}</b></td></tr></table></div>` : ''}`;
+    <tr><td><b>Total = 2 × máx(N₁, N₂)</b></td><td class="n"><b style="font-size:18px;color:#E8772A">${cil.nTotal}</b></td></tr></table></div>` : ''}`;
 }
 
 function informe() {
@@ -335,7 +335,7 @@ async function descargarXLSX() {
     const svg = INFORME.isoSVG(ultimo.red, ultimo.p, { w: 1200, h: 700 });
     const png = await new Promise((ok, ko) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 1200; c.height = 700; c.getContext('2d').drawImage(im, 0, 0); ok(c.toDataURL('image/png')); }; im.onerror = ko; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
     const ws = wb.addWorksheet('ESQUEMA ISOMÉTRICO', { views: [{ showGridLines: false }], pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } });
-    ws.mergeCells('A1:L1'); const t = ws.getCell('A1'); t.value = 'ESQUEMA ISOMÉTRICO DE LA RED'; t.font = { name: 'Arial', size: 13, bold: true, color: { argb: 'FFFFFFFF' } }; t.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0A2E3D' } }; t.alignment = { horizontal: 'center' };
+    ws.mergeCells('A1:L1'); const t = ws.getCell('A1'); t.value = 'ESQUEMA ISOMÉTRICO DE LA RED'; t.font = { name: 'Arial', size: 13, bold: true, color: { argb: 'FFFFFFFF' } }; t.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1B2A4A' } }; t.alignment = { horizontal: 'center' };
     ws.getCell('A2').value = 'Proyecto: ' + (ultimo.p.proyecto || '');
     ws.addImage(wb.addImage({ base64: png, extension: 'png' }), { tl: { col: 0, row: 3 }, ext: { width: 960, height: 560 } });
   } catch (e) { console.warn('Sin esquema isométrico en el Excel', e); }
@@ -378,7 +378,7 @@ fetch('data/ejercicios.json').then(r => r.json()).then(d => { EJ = d;
     ${e.proyecto ? `<button class="btn sec" onclick="$('selEj').value='${e.id}';cargarEj()">Abrir en la calculadora</button>` : ''}</div>`).join(''); }).catch(() => $('ejercicios').innerHTML = '<p class="note">Los ejercicios se cargan desde data/ejercicios.json (requiere abrir la página desde la web).</p>');
 fetch('data/aprendizaje.json').then(r => r.json()).then(d => { APR = d;
   $('glosario').innerHTML = '<table class="t"><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody>' + d.glosario.map(([t, x]) => `<tr><td><b>${t}</b></td><td>${x}</td></tr>`).join('') + '</tbody></table>';
-  $('quiz').innerHTML = d.quiz.map(([q, ops], i) => `<div style="margin:10px 0"><b>${i + 1}. ${q}</b><div>${ops.map((o, j) => `<label style="display:inline-flex;gap:6px;margin:4px 14px 0 0;color:#0A2E3D;font-size:14px"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('')}</div><div class="note" id="qf${i}"></div></div>`).join(''); }).catch(() => {});
+  $('quiz').innerHTML = d.quiz.map(([q, ops], i) => `<div style="margin:10px 0"><b>${i + 1}. ${q}</b><div>${ops.map((o, j) => `<label style="display:inline-flex;gap:6px;margin:4px 14px 0 0;color:#1B2A4A;font-size:14px"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join('')}</div><div class="note" id="qf${i}"></div></div>`).join(''); }).catch(() => {});
 function corregirQuiz() { if (!APR) return; let ok = 0; APR.quiz.forEach(([q, ops, c, ex], i) => { const r = document.querySelector(`input[name=q${i}]:checked`); const bien = r && +r.value === c; ok += bien; $('qf' + i).innerHTML = (bien ? '<span class="ok">✔ Correcto.</span> ' : `<span class="bad">✖ Respuesta: ${ops[c]}.</span> `) + ex; }); $('quizRes').innerHTML = `<b>${ok} / ${APR.quiz.length}</b> correctas`; }
 cargarEjemplo(); notaGas(); calcular();
 </script>

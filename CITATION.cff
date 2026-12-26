@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Si usa este material, cítelo con estos datos."
+type: software
+title: "GasBP Chile: memoria de cálculo de gas en baja presión"
+date-released: "2026-12-20"
+abstract: "Herramienta abierta y verificable para dimensionar instalaciones interiores de gas en baja presión según la normativa chilena (D.S. 66)."
+authors:
+  - given-names: "Ian"
+    family-names: "Arias-Carrasco"
+    orcid: "https://orcid.org/0009-0000-6518-7572"
+    affiliation: "Instituto Profesional Santo Tomás; Instituto Profesional AIEP"
+license: MIT
+repository-code: "https://github.com/ayam-arias/gasbp-chile"
+url: "https://ayam-arias.github.io/gasbp-chile/"
+keywords:
+  - "gas"
+  - "baja presión"
+  - "D.S. 66"
+  - "instalaciones"
+  - "Chile"
